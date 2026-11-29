@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订单后台</title>
+<style>
+body{font-family:-apple-system,sans-serif;background:#f5f6f7;margin:0;padding:16px}
+.box{max-width:600px;margin:0 auto}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+button{padding:12px 20px;background:#1677ff;color:#fff;border:none;border-radius:8px;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin-top:16px;background:#fff;font-size:13px}
+th,td{border:1px solid #eee;padding:8px;text-align:left}
+th{background:#fafafa}
+.paid{color:#52c41a}.wait{color:#faad14}
+</style>
+</head>
+<body>
+<div class="box">
+<h3>订单后台</h3>
+<input id="tk" type="password" placeholder="后台口令">
+<button onclick="load()">查询订单</button>
+<table id="tb" style="display:none">
+<tr><th>订单号</th><th>商品</th><th>金额</th><th>状态</th><th>付款账号</th><th>时间</th></tr>
+</table>
+<div id="sum" style="margin-top:12px;font-weight:bold"></div>
+</div>
+<script>
+const API="https://pay-worker.as0723.workers.dev";
+async function load(){
+  const token=document.getElementById('tk').value;
+  if(!token){alert('请输入口令');return}
+  const r=await fetch(API+'/api/admin/orders',{headers:{'x-admin-token':token}});
+  if(r.status===403){alert('口令错误');return}
+  const d=await r.json();
+  document.getElementById('tb').style.display='table';
+  const tb=document.getElementById('tb');
+  tb.querySelectorAll('tr:not(:first-child)').forEach(e=>e.remove());
+  let total=0;
+  d.orders.forEach(o=>{
+    if(o.status==='PAID')total+=parseFloat(o.amount);
+    tb.insertAdjacentHTML('beforeend',
+    `<tr><td>${o.out_trade_no}</td><td>${o.subject}</td><td>¥${o.amount}</td>
+    <td class="${o.status==='PAID'?'paid':'wait'}">${o.status==='PAID'?'已支付':'待支付'}</td>
+    <td>${o.buyer_logon_id||'-'}</td><td>${o.pay_time||'-'}</td></tr>`);
+  });
+  document.getElementById('sum').textContent='已收款合计：¥'+total.toFixed(2);
+}
+</script>
+</body>
+</html>
