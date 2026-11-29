@@ -12,6 +12,7 @@ app.get('/cashier.html', (req, res) => {
 });
 
 const port = process.env.PORT || 3000;
+console.log(products.charging_options);
 app.listen(port, () => console.log('running on ' + port));
 
 
