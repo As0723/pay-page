@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>支付结果</title>
+<style>
+body{font-family:-apple-system,sans-serif;background:#f5f6f7;margin:0;padding:40px 20px;text-align:center}
+.box{max-width:400px;margin:0 auto;background:#fff;border-radius:12px;padding:32px}
+h2{color:#333}
+#st{font-size:18px;margin:16px 0;color:#999}
+.ok{color:#52c41a}.no{color:#ff4d4f}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>支付结果</h2>
+<div id="st">正在查询…</div>
+</div>
+<script>
+const API="https://pay-worker.as0723.workers.dev";
+const out_trade_no=new URLSearchParams(location.search).get('out_trade_no');
+let n=0;
+async function check(){
+  if(!out_trade_no){document.getElementById('st').textContent='缺少订单号';return}
+  const r=await fetch(API+'/api/order/status?out_trade_no='+out_trade_no);
+  const d=await r.json();
+  const el=document.getElementById('st');
+  if(d.status==='PAID'){el.textContent='支付成功';el.className='ok';return}
+  if(++n>20){el.textContent='未检测到支付';el.className='no';return}
+  setTimeout(check,2000);
+}
+check();
+</script>
+</body>
+</html>
