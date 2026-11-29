@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>收银台</title>
+<style>
+body{font-family:-apple-system,sans-serif;background:#f5f6f7;margin:0;padding:20px}
+.box{max-width:400px;margin:40px auto;background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h2{text-align:center;color:#333}
+input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:14px;background:#1677ff;color:#fff;border:none;border-radius:8px;font-size:17px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>安全收银台</h2>
+<input id="subject" placeholder="商品名称" value="在线支付">
+<input id="amount" type="number" step="0.01" placeholder="支付金额（元）">
+<button onclick="pay()">立即支付</button>
+</div>
+<script>
+const API = "https://pay-worker.as0723.workers.dev";
+async function pay(){
+  const subject=document.getElementById('subject').value;
+  const amount=document.getElementById('amount').value;
+  if(!amount||amount<=0){alert('请输入正确金额');return}
+  const r=await fetch(API+'/api/order/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject,amount})});
+  const d=await r.json();
+  if(d.url){location.href=d.url}else{alert(d.msg||'下单失败')}
+}
+</script>
+</body>
+</html>
