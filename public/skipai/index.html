@@ -2,52 +2,227 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d1c">
-<title>Skip · 你的 AI 执行助手</title>
+<meta name="theme-color" content="#090d1d">
+<title>Skip · AI 自动化工作台</title>
 <style>
-:root{color-scheme:dark;--bg:#080d1c;--panel:#111a2d;--line:#283957;--cyan:#5ce7ff;--violet:#a797ff;--gold:#ffd27a;--muted:#9baac5}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#20335d 0,transparent 38%),radial-gradient(ellipse at 90% 75%,#302052 0,transparent 34%),var(--bg);color:#f4f7ff;font:15px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-header{height:74px;border-bottom:1px solid #ffffff17;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,64px);backdrop-filter:blur(18px);position:sticky;top:0;background:#080d1cbb;z-index:4}
-.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:850;letter-spacing:.4px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#071020;font-weight:950;box-shadow:0 0 32px #55e6ff55}.nav{display:flex;gap:20px;color:#aebbd3;font-size:13px}.nav a{color:inherit;text-decoration:none}.right{display:flex;align-items:center;gap:12px}.wallet{border:1px solid var(--line);border-radius:30px;padding:7px 13px;color:#c6d5ef;font-size:12px}
-main{max-width:1160px;margin:48px auto;padding:0 20px}.hero{text-align:center;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(35px,6vw,62px);line-height:1.08;margin:12px 0;background:linear-gradient(90deg,#fff,#9defff 45%,#c1aaff);background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0}
-.switcher{display:flex;justify-content:center;gap:9px;margin:28px 0}.mode{background:#121d32;color:#c6d5ef;border:1px solid #344765;border-radius:13px;padding:10px 22px;font-weight:800}.mode.active{background:linear-gradient(100deg,#5ce7ff,#b2a0ff);color:#081323;border:0}.mode.paid.active{background:linear-gradient(100deg,#ffdb8a,#b89aff)}
-.notice{max-width:850px;margin:0 auto 22px;border:1px solid #6a5a35;background:#2b2418aa;color:#f3d99f;border-radius:13px;padding:11px 15px;font-size:12px;text-align:center}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.panel{background:linear-gradient(145deg,#131f36ed,#0c1528f2);border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 80px #0005}.work{min-height:540px;display:flex;flex-direction:column;overflow:hidden}.workhead{padding:17px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.workhead strong{font-size:15px}.pill{font-size:11px;color:#b6c6e2;border:1px solid #344765;border-radius:30px;padding:5px 10px}.chat{padding:20px;display:flex;flex-direction:column;gap:13px;flex:1;min-height:340px;max-height:540px;overflow:auto}.bubble{max-width:90%;padding:13px 16px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:#1a2a45;border:1px solid #304666;align-self:flex-start;color:#dce8ff}.human{background:linear-gradient(120deg,#24566c,#51447e);align-self:flex-end}.composer{padding:15px;border-top:1px solid var(--line)}textarea,input{width:100%;background:#091225;border:1px solid #2a3d60;color:white;border-radius:12px;padding:13px;font:inherit;outline:none}textarea{resize:vertical;min-height:90px}textarea:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55e7ff18}.composefoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}.hint{font-size:11px;color:#8394b3}button{cursor:pointer;border:0;border-radius:11px;padding:11px 19px;background:linear-gradient(100deg,var(--cyan),#b6a5ff);color:#071020;font-weight:850}button:disabled{opacity:.55;cursor:not-allowed}.side{padding:20px;height:max-content}.side h3{margin:0 0 6px}.side .desc{color:var(--muted);font-size:12px;margin:0 0 15px}.feature{display:flex;gap:10px;margin:13px 0;color:#d7e3f8;font-size:13px}.check{color:var(--cyan);font-weight:900}.side hr{border:0;border-top:1px solid var(--line);margin:18px 0}.tasklabel{font-size:11px;color:#92a4c4;letter-spacing:1px;margin-bottom:7px}.quick{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid #344765;border-radius:20px;padding:7px 10px;background:#142039;color:#cbd9f0;font-size:11px;cursor:pointer}.pricing{margin-top:38px}.sectiontitle{text-align:center;margin-bottom:18px}.sectiontitle h2{font-size:27px;margin:0 0 5px}.sectiontitle p{color:var(--muted);margin:0;font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pricecard{padding:21px}.pricecard h3{margin:0 0 4px}.price{font-size:32px;font-weight:900;margin:10px 0}.price small{font-size:12px;color:var(--muted);font-weight:500}.pricecard p{font-size:12px;color:var(--muted);min-height:38px}.pricecard button{width:100%;margin-top:8px}.gold{border-color:#80653b;background:linear-gradient(145deg,#292315,#17182a)}.gold button{background:linear-gradient(100deg,#ffda8c,#b69aff)}.foot{text-align:center;color:#647593;font-size:11px;margin:30px 0}.hide{display:none!important}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{order:-1}.cards{grid-template-columns:1fr}.nav{display:none}main{margin:32px auto}.work{min-height:470px}}
-</style></head>
+:root{color-scheme:dark;--bg:#090d1d;--panel:#121b31;--panel2:#182541;--line:#2a3b5d;--cyan:#63e9ff;--violet:#b39bff;--pink:#ff9fd5;--muted:#a6b4ce;--white:#f7f8ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#243a6b 0,transparent 38%),radial-gradient(ellipse at 92% 72%,#39234f 0,transparent 34%),var(--bg);color:var(--white);font:15px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
+.topbar{height:72px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,54px);border-bottom:1px solid #ffffff18;background:#090d1ddd;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:900;letter-spacing:.5px}.brandmark{width:39px;height:39px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#10152b;box-shadow:0 0 28px #63e9ff50;font-weight:1000}
+.top-actions{display:flex;align-items:center;gap:10px}.user-chip,.outline-btn{border:1px solid var(--line);background:#111b31;color:#dbe6ff;border-radius:999px;padding:8px 13px;font-size:12px}.user-chip{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shell{max-width:1320px;margin:0 auto;padding:25px clamp(14px,3vw,34px) 70px}.test-ribbon{display:none;margin:0 0 16px;padding:9px 14px;border:1px solid #80653c;border-radius:12px;background:#342818;color:#ffdfaa;font-size:12px;text-align:center}.test-ribbon.show{display:block}
+.appgrid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}.sidebar{position:sticky;top:92px;padding:15px;border:1px solid var(--line);border-radius:20px;background:#101a30e8;box-shadow:0 18px 50px #0003}
+.side-label{padding:8px 10px;color:#8294b5;font-size:10px;letter-spacing:2px;font-weight:800}.navitem{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:0;border-radius:12px;background:transparent;color:#c7d4ec;text-align:left;font-size:13px;margin:3px 0}.navitem:hover,.navitem.active{background:linear-gradient(100deg,#1c4260,#342c58);color:#fff}.navicon{width:21px;text-align:center;font-size:17px}.side-bottom{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:relative;overflow:hidden;padding:clamp(24px,5vw,48px);border:1px solid #3d5681;border-radius:25px;background:linear-gradient(120deg,#172b4aee,#211d3fee 70%,#39274b);box-shadow:0 24px 70px #0004}.hero:after{content:"";position:absolute;width:300px;height:300px;right:-70px;top:-120px;border-radius:50%;background:#70e9ff20;filter:blur(12px)}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:3px;font-weight:900}.hero h1{position:relative;z-index:1;font-size:clamp(32px,5vw,54px);line-height:1.12;margin:10px 0;background:linear-gradient(90deg,#fff,#9feeff 50%,#d0baff);background-clip:text;color:transparent}.hero p{position:relative;z-index:1;max-width:650px;color:#c1cce2;margin:0}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.primary{border:0;border-radius:12px;padding:11px 18px;background:linear-gradient(100deg,var(--cyan),#c4a7ff);color:#101629;font-weight:900}.secondary{border:1px solid #63799e;border-radius:12px;padding:10px 16px;background:#16243d;color:#e8efff;font-weight:750}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{min-width:0;padding:19px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#151f37,#10182b);box-shadow:0 12px 34px #0002}.tile h3{margin:8px 0 4px;font-size:16px}.tile p{margin:0;color:var(--muted);font-size:12px}.tile-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#26375a;font-size:20px}.tile button{margin-top:15px}
+.workspace-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.workspace-head h1{font-size:27px;margin:0}.subtle{color:var(--muted);font-size:12px}
+.ai-layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:16px}.chat-panel,.assistant-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#141f38,#0e172a);overflow:hidden}.chat-top{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.online{color:#8cf2c0;font-size:11px}.chatlog{min-height:300px;max-height:460px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:90%;padding:12px 14px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.bot{align-self:flex-start;background:#1b2a47;border:1px solid #314665;color:#e0eaff}.human{align-self:flex-end;background:linear-gradient(120deg,#24576c,#54427d);color:white}.composer{padding:14px;border-top:1px solid var(--line)}textarea,input{width:100%;border:1px solid #314665;border-radius:12px;background:#091326;color:white;padding:12px;outline:none}textarea{min-height:94px;resize:vertical}input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #63e9ff18}.compose-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}.assistant-card{padding:17px}.mascot{display:grid;place-items:center;min-height:210px;border-radius:17px;background:radial-gradient(circle at 50% 40%,#564a9b 0,#25355e 45%,#121b33 78%);overflow:hidden}.mascot svg{width:190px;max-width:100%;height:auto;filter:drop-shadow(0 10px 20px #0007)}.assistant-card h3{margin:13px 0 4px}.assistant-card p{margin:0;color:var(--muted);font-size:12px}.tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.tag{border:1px solid #344969;border-radius:30px;padding:5px 9px;color:#c9d8f3;font-size:10px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.profile-line{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff12;font-size:12px}.profile-line span:first-child{color:var(--muted)}
+.link-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.official-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#141f37;text-decoration:none}.official-link small{display:block;color:var(--muted);font-size:10px}.official-link strong{font-size:13px}
+.notice{padding:13px 15px;border:1px solid #6b5c3b;border-radius:13px;background:#2b2418;color:#f5dca7;font-size:12px;margin:12px 0}.goodnotice{border-color:#28614e;background:#112b28;color:#b7f2d8}
+.ruletext{color:#c4d0e6;font-size:13px}.ruletext h3{color:#fff;margin:20px 0 5px}.ruletext li{margin:5px 0}.mutedbox{padding:15px;border:1px dashed #425778;border-radius:14px;color:#b4c3dc;font-size:12px}
+.footer{text-align:center;color:#71819e;font-size:11px;margin:32px 0 0}
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:#050916c9;backdrop-filter:blur(12px);display:grid;place-items:center;padding:16px}.modal{width:min(460px,100%);padding:25px;border:1px solid #50668e;border-radius:24px;background:linear-gradient(145deg,#192846,#17172e);box-shadow:0 30px 100px #0009}.modal-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}.modal h2{margin:17px 0 4px;font-size:25px}.modal-desc{color:var(--muted);font-size:12px;margin:0 0 17px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;border-radius:12px;background:#0b1428;margin-bottom:14px}.tab{border:0;border-radius:9px;background:transparent;color:#aebed9;padding:9px}.tab.active{background:#293d62;color:#fff}.field{margin:11px 0}.field label{display:block;color:#b7c7e1;font-size:11px;margin-bottom:5px}.form-msg{min-height:22px;color:#ffd59a;font-size:11px;margin:8px 0}.modal-actions{display:grid;gap:9px}.modal-actions button{width:100%}.test-btn{background:#172641;color:#d9e6ff;border:1px solid #3d547a;border-radius:12px;padding:10px;font-weight:750}.modal-foot{color:#8092b1;font-size:10px;text-align:center;margin-top:12px}
+@media(max-width:980px){.appgrid{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.side-label,.side-bottom{display:none}.navitem{white-space:nowrap;width:auto;flex:none;padding:9px 11px}.ai-layout{grid-template-columns:1fr}.assistant-card{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}.mascot{min-height:150px}.mascot svg{width:140px}}
+@media(max-width:640px){.topbar{height:62px}.brand{font-size:18px}.user-chip{max-width:125px}.shell{padding-top:14px}.cards,.profile-grid,.link-list{grid-template-columns:1fr}.hero{padding:25px 20px}.hero h1{font-size:34px}.workspace-head{align-items:start;flex-direction:column}.assistant-card{grid-template-columns:112px 1fr}.mascot{min-height:130px}.mascot svg{width:112px}.section-head{align-items:start;flex-direction:column}.chatlog{min-height:260px}}
+</style>
+</head>
 <body>
-<header><div class="brand"><span class="logo">S</span><span>Skip</span></div><nav class="nav"><a href="#workspace">工作台</a><a href="#plans">版本与价格</a><a href="#how">执行方式</a></nav><div class="right"><span class="wallet" id="wallet">钱包：未登录</span></div></header>
-<main>
-<section class="hero"><div class="eyebrow">ONE REQUEST · FULL WORKFLOW</div><h1>不止回答，直接把事情办好</h1><p>Skip 理解目标、规划步骤、调用工具；需要本人授权时，停下来交给你完成，再继续执行。</p></section>
-<div class="switcher"><button class="mode active" id="freeMode">✦ Skip 免费版</button><button class="mode paid" id="paidMode">◆ Skipppay 收费版</button></div>
-<div class="notice">当前为产品体验预览：任务执行引擎、账户钱包及支付宝收款尚未完成正式接入；页面不会假装已替你提交或付款。</div>
-<section class="layout" id="workspace">
-<div class="panel work"><div class="workhead"><strong id="workTitle">✦ Skip · 免费智能助手</strong><span class="pill" id="quota">免费体验</span></div>
-<div class="chat" id="chat"><div class="bubble bot">你好，我是 Skip。告诉我你想完成什么，例如“帮我开通支付宝 Video Pay 收款”。我会先整理所需资料和可自动完成的步骤；遇到商户认证、签约、密码或付款授权等必须由本人操作的环节，会给你官方入口和清楚的操作说明，完成后可以继续。</div></div>
-<div class="composer"><textarea id="task" placeholder="描述你要完成的任务……例如：帮我接入支付宝 Video Pay 收款，并部署到我的网站。"></textarea><div class="composefoot"><span class="hint" id="composeHint">Skip 免费版 · 任务分析和执行能力以当前开放工具为准</span><button id="submit">提交任务 ↗</button></div></div></div>
-<aside class="panel side"><h3 id="sideTitle">Skip 免费版能做什么</h3><p class="desc" id="sideDesc">先分析任务，再尽可能自动完成；需要你的身份或资金授权时会暂停。</p>
-<div class="feature"><span class="check">✓</span><span>分析需求、拆解步骤、生成配置与代码</span></div><div class="feature"><span class="check">✓</span><span>在已授权的平台执行部署、提交和检查</span></div><div class="feature"><span class="check">✓</span><span>重要人工步骤提供官方跳转链接和操作说明</span></div><div class="feature"><span class="check">✓</span><span>你完成授权后，通过指令继续原任务</span></div>
-<hr><div class="tasklabel">常见任务</div><div class="quick"><button class="chip" data-task="帮我开通支付宝 Video Pay 收款并接入网站">支付宝 Video Pay</button><button class="chip" data-task="帮我创建网站并部署到我的域名">创建并部署网站</button><button class="chip" data-task="帮我接入一个第三方平台 API">接入第三方 API</button><button class="chip" data-task="检查我的项目并修复部署问题">检查和修复部署</button></div>
-<hr><div class="tasklabel">安全原则</div><p class="desc">不会要求你把登录密码、短信验证码、私钥或银行卡完整信息发到聊天里。敏感授权由你在官方平台完成。</p></aside>
-</section>
-<section class="pricing" id="plans"><div class="sectiontitle"><h2>选择你的 Skip 版本</h2><p>免费开始；需要更完整的自动执行权限时，升级 Skipppay。</p></div>
-<div class="cards">
-<div class="panel pricecard"><h3>Skip 免费版</h3><div class="price">¥0 <small>/ 免费</small></div><p>基础任务分析、步骤规划、资料清单和可用工具范围内的执行。</p><button class="secondary" id="useFree">使用免费版</button></div>
-<div class="panel pricecard gold"><h3>Skipppay 永久版</h3><div class="price">¥1,000 <small>/ 一次购买</small></div><p>一次购买，永久使用收费版功能。实际权限以平台正式开放的工具和服务为准。</p><button class="buy" data-plan="lifetime">购买永久版</button></div>
-<div class="panel pricecard gold"><h3>Skipppay 两次包</h3><div class="price">¥1,500 <small>/ 2次</small></div><p>购买后获得2次任务额度；每次完整任务按规则核销。</p><button class="buy" data-plan="twice">购买两次包</button></div>
-<div class="panel pricecard"><h3>Skipppay 积分包</h3><div class="price">¥750 <small>/ 1积分</small></div><p>每次任务消耗2积分；余额不足时可在网站钱包购买并自动核销。</p><button class="buy" data-plan="credit">购买积分</button></div>
-</div></section>
-<section class="pricing" id="how"><div class="sectiontitle"><h2>自动执行与人工授权如何衔接</h2><p>把必须由本人完成的环节明确分开，不中断整个项目。</p></div><div class="panel" style="padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px">
-<div><div class="tasklabel">01 · 描述目标</div><strong>告诉 Skip 你要做什么</strong><p class="desc">例如开通 Video Pay、创建网站或接入平台。</p></div><div><div class="tasklabel">02 · 自动准备</div><strong>检查资料并执行可执行步骤</strong><p class="desc">生成代码、配置、部署计划并调用已授权工具。</p></div><div><div class="tasklabel">03 · 本人授权</div><strong>只在必要时请你操作</strong><p class="desc">跳转官方页面完成认证、签约、付款或授权。</p></div><div><div class="tasklabel">04 · 继续完成</div><strong>返回后继续同一任务</strong><p class="desc">恢复任务进度，完成部署、测试和交付。</p></div></div></section>
-<div class="foot">Skip / Skipppay · ls0723.cn · 预览版本。正式收费前须完成账户、支付、风控、隐私和任务执行系统。</div>
-</main>
-<script>
-const $=id=>document.getElementById(id);let paid=false;
-function bubble(t,who='bot'){const d=document.createElement('div');d.className='bubble '+(who==='user'?'human':'bot');d.textContent=t;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight}
-function mode(v){paid=v;$('freeMode').classList.toggle('active',!v);$('paidMode').classList.toggle('active',v);$('workTitle').textContent=v?'◆ Skipppay · 高级执行助手':'✦ Skip · 免费智能助手';$('quota').textContent=v?'收费版 · 购买后启用':'免费体验';$('sideTitle').textContent=v?'Skipppay 收费版权益':'Skip 免费版能做什么';$('sideDesc').textContent=v?'完整任务工作流、更多平台连接器、自动化执行和持续任务跟进。':'先分析任务，再尽可能自动完成；需要你的身份或资金授权时会暂停。';$('composeHint').textContent=v?'Skipppay · 收费权限和额度需完成购买后生效':'Skip 免费版 · 任务分析和执行能力以当前开放工具为准'}
-$('freeMode').onclick=()=>mode(false);$('paidMode').onclick=()=>mode(true);$('useFree').onclick=()=>{mode(false);$('workspace').scrollIntoView({behavior:'smooth'})};
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('task').value=b.dataset.task;$('task').focus();$('workspace').scrollIntoView({behavior:'smooth'})});
-$('submit').onclick=()=>{const t=$('task').value.trim();if(!t)return;bubble(t,'user');$('task').value='';bubble('任务入口已收到你的描述。当前站点还没有连接正式 AI 任务引擎，因此不会伪称已经开始执行。正式接入后，这里会先返回任务计划、所需资料和可自动执行清单；需要本人认证或授权的步骤会提供官方链接，完成后可继续原任务。','bot')};
-document.querySelectorAll('.buy').forEach(b=>b.onclick=()=>bubble('收费购买入口尚未接入支付宝收款和钱包账本。当前不会扣款或生成虚假订单。正式开通后，此处将创建订单、等待支付回调，再自动发放永久权限、2次额度或积分。','bot'));
-$('wallet').onclick=()=>bubble('钱包账户功能尚未接入。正式版会在登录后显示积分余额、购买记录和任务核销记录。','bot');
-</script></body></html>
+<header class="topbar">
+  <div class="brand"><span class="brandmark">S</span><span>SKIP</span></div>
+  <div class="top-actions"><span class="user-chip" id="userChip">访客浏览</span><button class="outline-btn" id="headerAuth">注册 / 登录</button></div>
+</header>
+<div class="shell">
+  <div class="test-ribbon" id="testRibbon">测试版浏览模式 · 当前未登录。点击页面或滚动到顶部/底部时，会再次提示注册登录。</div>
+  <div class="appgrid">
+    <aside class="sidebar" aria-label="主导航">
+      <div class="side-label">WORKSPACE</div>
+      <button class="navitem active" data-view="home"><span class="navicon">⌂</span>网站主页</button>
+      <button class="navitem" data-view="workspace"><span class="navicon">✧</span>Skip AI 工作台</button>
+      <button class="navitem" data-view="profile"><span class="navicon">♙</span>个人中心</button>
+      <button class="navitem" data-view="rights"><span class="navicon">◇</span>使用权与权益</button>
+      <button class="navitem" data-view="wallet"><span class="navicon">▣</span>钱包</button>
+      <div class="side-label">CONNECT</div>
+      <button class="navitem" data-view="projects"><span class="navicon">⌘</span>项目接入</button>
+      <button class="navitem" data-view="official"><span class="navicon">↗</span>官方平台与文档</button>
+      <button class="navitem" data-view="cooperation"><span class="navicon">✦</span>开发合作</button>
+      <div class="side-bottom">
+        <button class="navitem" data-view="rules"><span class="navicon">▤</span>规则与隐私</button>
+        <button class="navitem" id="logoutBtn"><span class="navicon">⇥</span>退出登录</button>
+      </div>
+    </aside>
+    <main>
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="eyebrow">ONE REQUEST · FULL WORKFLOW</div>
+          <h1>让 Skip 帮你把事情办好</h1>
+          <p>从理解目标、整理资料到调用已授权工具执行。遇到实名认证、签约、付款或重要授权时，Skip 会暂停并交给你本人完成。</p>
+          <div class="hero-actions"><button class="primary" data-go="workspace">进入 Skip AI 工作台 ↗</button><button class="secondary" data-go="projects">接入一个项目</button></div>
+        </div>
+        <div class="section-head"><div><h2>你的智能工作空间</h2><p>所有工具和账户功能集中在这里</p></div></div>
+        <div class="cards">
+          <article class="tile"><div class="tile-icon">✧</div><h3>Skip AI 工作台</h3><p>用自然语言描述目标，生成计划并在授权范围内执行任务。</p><button class="secondary" data-go="workspace">打开工作台</button></article>
+          <article class="tile"><div class="tile-icon">♙</div><h3>个人中心</h3><p>查看账号状态、登录方式、个人资料与安全设置。</p><button class="secondary" data-go="profile">查看个人中心</button></article>
+          <article class="tile"><div class="tile-icon">▣</div><h3>钱包与使用权</h3><p>查看权益、订单和使用记录。收费价格暂未开放。</p><button class="secondary" data-go="wallet">进入钱包</button></article>
+          <article class="tile"><div class="tile-icon">⌘</div><h3>项目接入</h3><p>了解支付宝、微信及其他平台的接入流程。</p><button class="secondary" data-go="projects">查看项目接入</button></article>
+        </div>
+        <div class="section-head"><div><h2>官方平台入口</h2><p>点击后跳转到对应官方网站，不在 Skip 页面仿制官方登录或资料填写页面。</p></div></div>
+        <div class="link-list">
+          <a class="official-link" href="https://open.alipay.com/" target="_blank" rel="noopener noreferrer"><span><strong>支付宝开放平台</strong><small>官方开发者与应用管理</small></span><b>↗</b></a>
+          <a class="official-link" href="https://pay.weixin.qq.com/" target="_blank" rel="noopener noreferrer"><span><strong>微信支付商户平台</strong><small>官方商户与支付产品入口</small></span><b>↗</b></a>
+        </div>
+      </section>
+
+      <section class="view" id="view-workspace">
+        <div class="workspace-head"><div><h1>Skip AI 工作台</h1><div class="subtle">告诉我目标，我会先整理执行计划和所需资料。</div></div><span class="tag">AI ASSISTANT</span></div>
+        <div class="ai-layout">
+          <div class="chat-panel">
+            <div class="chat-top"><strong>✧ 与 Skip 对话</strong><span class="online">● 工作台预览</span></div>
+            <div class="chatlog" id="chatlog"><div class="bubble bot">你好！我是 Skip。你可以告诉我想创建什么、接入什么平台，或希望自动完成哪项工作。<br><br>我会区分：可以自动完成的步骤、需要你提供的普通资料，以及必须由你本人在官方平台完成的认证和授权。</div></div>
+            <div class="composer"><textarea id="taskInput" placeholder="例如：帮我接入支付宝支付，检查资料、生成代码并部署到网站……"></textarea><div class="compose-row"><span class="subtle">目前任务引擎尚未正式接通</span><button class="primary" id="sendTask">提交任务 ↗</button></div></div>
+          </div>
+          <aside class="assistant-card">
+            <div class="mascot" aria-label="Skip Q版动漫女性助手形象">
+              <svg viewBox="0 0 220 250" role="img" aria-label="可爱的Q版动漫AI女助手">
+                <defs><linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78edff"/><stop offset=".55" stop-color="#8e9cff"/><stop offset="1" stop-color="#d49bff"/></linearGradient><linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#68e8ff"/><stop offset="1" stop-color="#9b8cff"/></linearGradient></defs>
+                <ellipse cx="110" cy="232" rx="57" ry="10" fill="#070d1d" opacity=".5"/>
+                <path d="M62 174 Q40 198 53 228 Q77 244 110 241 Q147 244 168 225 Q177 197 151 174Z" fill="url(#coat)" stroke="#d5f8ff" stroke-width="3"/>
+                <path d="M78 179 Q110 199 142 179 L133 220 Q110 235 87 220Z" fill="#f5f4ff"/>
+                <path d="M89 184 L110 205 L131 184 L125 226 L95 226Z" fill="#5c5a9d"/>
+                <path d="M68 80 Q47 36 91 23 Q132 5 161 42 Q187 72 157 153 L145 179 L69 174 Q42 137 68 80Z" fill="url(#hair)" stroke="#e2faff" stroke-width="3"/>
+                <path d="M70 91 Q49 54 77 37 Q93 26 111 39 Q136 17 158 45 Q179 69 153 103 Q147 62 119 62 Q94 86 70 91Z" fill="#b6a5ff"/>
+                <ellipse cx="110" cy="111" rx="49" ry="57" fill="#ffe0d9" stroke="#fff0ed" stroke-width="3"/>
+                <path d="M63 105 Q59 61 96 49 Q137 32 160 75 Q143 67 129 71 Q104 91 70 91Z" fill="url(#hair)"/>
+                <path d="M67 104 Q48 122 62 160 Q78 184 88 174 L83 143Z" fill="#9ba7ff"/>
+                <path d="M153 102 Q174 120 159 164 Q148 183 137 174 L142 140Z" fill="#a1a4ff"/>
+                <ellipse cx="92" cy="116" rx="7" ry="11" fill="#27345d"/><ellipse cx="128" cy="116" rx="7" ry="11" fill="#27345d"/>
+                <circle cx="94" cy="112" r="3" fill="#fff"/><circle cx="130" cy="112" r="3" fill="#fff"/>
+                <path d="M102 139 Q110 148 119 139" fill="none" stroke="#d66c88" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="77" cy="135" rx="9" ry="5" fill="#ff9ab4" opacity=".6"/><ellipse cx="143" cy="135" rx="9" ry="5" fill="#ff9ab4" opacity=".6"/>
+                <path d="M68 83 Q49 58 60 37 Q72 12 100 23 Q80 35 88 58Z" fill="#72eaff"/>
+                <path d="M148 70 Q169 45 154 25 Q143 10 127 18 Q150 32 135 55Z" fill="#d1a0ff"/>
+                <path d="M83 182 Q61 170 52 187 Q45 204 62 213 L83 201Z" fill="#ffe0d9" stroke="#fff0ed" stroke-width="2"/>
+                <path d="M137 182 Q159 170 168 187 Q175 204 158 213 L137 201Z" fill="#ffe0d9" stroke="#fff0ed" stroke-width="2"/>
+                <path d="M92 75 Q110 63 128 75" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+                <circle cx="165" cy="62" r="8" fill="#ffe49a"/><path d="M165 48 V76 M151 62 H179" stroke="#fff2bf" stroke-width="2"/>
+              </svg>
+            </div>
+            <div><h3>Skip · 你的 AI 搭档</h3><p>Q版动漫助手形象。正式版将显示任务计划、执行进度、人工授权提醒和结果验证。</p><div class="tagrow"><span class="tag">任务规划</span><span class="tag">项目接入</span><span class="tag">进度跟踪</span></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-profile">
+        <div class="workspace-head"><div><h1>个人中心</h1><div class="subtle">管理登录账号与账户安全。</div></div></div>
+        <div class="profile-grid">
+          <div class="tile"><div class="tile-icon">♙</div><h3>账号资料</h3><div class="profile-line"><span>登录邮箱</span><strong id="profileEmail">未登录</strong></div><div class="profile-line"><span>用户 ID</span><strong id="profileId">—</strong></div><div class="profile-line"><span>账号状态</span><strong id="profileStatus">—</strong></div><div class="profile-line"><span>注册时间</span><strong id="profileCreated">—</strong></div></div>
+          <div class="tile"><div class="tile-icon">🛡️</div><h3>账号安全</h3><p>密码由 Supabase Auth 安全管理。请勿把密码、短信验证码或第三方平台密钥发送给 Skip。</p><button class="secondary" id="resetPassword">发送密码重置邮件</button></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-rights">
+        <div class="workspace-head"><div><h1>使用权与用户权益</h1><div class="subtle">收费价格暂不设置，当前只展示权益框架。</div></div></div>
+        <div class="cards">
+          <article class="tile"><div class="tile-icon">✦</div><h3>Skip 免费版</h3><p>基础需求分析、任务拆解、资料清单、方案草拟和开放范围内的基础能力。实际可用额度以正式规则为准。</p><span class="tag">免费体验</span></article>
+          <article class="tile"><div class="tile-icon">◆</div><h3>Skipppay 收费版</h3><p>收费权限、额度和开通方式尚未开放。正式上线前会公布清晰的权益、计费、退款和使用限制。</p><span class="tag">暂未开放</span></article>
+        </div>
+        <div class="notice">目前没有任何收费按钮会实际扣款。收费规则确认前，不会创建真实收费订单。</div>
+      </section>
+
+      <section class="view" id="view-wallet">
+        <div class="workspace-head"><div><h1>钱包</h1><div class="subtle">余额、订单、充值和消费记录集中管理。</div></div></div>
+        <div class="tile"><div class="tile-icon">▣</div><h3>钱包服务尚未开放</h3><p>当前不会收集身份证号码、身份证照片、支付宝登录信息或支付密码，也不会要求你把这些资料发送到聊天中。</p><div class="notice">后续实名核验应通过合规的第三方认证服务完成。Skip 仅保留必要的核验结果和凭证，不应把身份证原件或完整敏感信息当作普通用户资料存储。</div><p>钱包开放后将提供余额、充值订单、消费流水、退款记录和使用额度。实名认证流程、数据用途、保存期限及删除方式会先在隐私政策中说明。</p></div>
+      </section>
+
+      <section class="view" id="view-projects">
+        <div class="workspace-head"><div><h1>项目接入</h1><div class="subtle">从官方开发者平台创建应用，再由 Skip 协助准备接入。</div></div></div>
+        <div class="cards">
+          <article class="tile"><div class="tile-icon">🟦</div><h3>支付宝接入</h3><p>进入支付宝开放平台，查看应用创建、产品能力、开发文档和商户准入要求。真实商户认证和签约由本人完成。</p><a class="official-link" href="https://open.alipay.com/" target="_blank" rel="noopener noreferrer">打开支付宝开放平台 ↗</a></article>
+          <article class="tile"><div class="tile-icon">🟩</div><h3>微信支付接入</h3><p>进入微信支付商户平台，查看商户申请、产品开通、API v3 和开发者文档。需要本人登录、认证或签约的步骤会暂停。</p><a class="official-link" href="https://pay.weixin.qq.com/" target="_blank" rel="noopener noreferrer">打开微信支付商户平台 ↗</a></article>
+        </div>
+        <div class="notice">项目接入管理、密钥安全托管、回调验签、自动部署和真实支付测试仍需后端开发，当前此处提供官方入口与流程说明。</div>
+      </section>
+
+      <section class="view" id="view-official">
+        <div class="workspace-head"><div><h1>官方平台与开发文档</h1><div class="subtle">以下均为官方站点入口，点击后在新页面打开。</div></div></div>
+        <div class="link-list">
+          <a class="official-link" href="https://www.alipay.com/" target="_blank" rel="noopener noreferrer"><span><strong>支付宝官方网站</strong><small>alipay.com</small></span><b>↗</b></a>
+          <a class="official-link" href="https://open.alipay.com/" target="_blank" rel="noopener noreferrer"><span><strong>支付宝开放平台</strong><small>open.alipay.com</small></span><b>↗</b></a>
+          <a class="official-link" href="https://open.alipay.com/document/" target="_blank" rel="noopener noreferrer"><span><strong>支付宝开发者文档</strong><small>官方文档入口</small></span><b>↗</b></a>
+          <a class="official-link" href="https://weixin.qq.com/" target="_blank" rel="noopener noreferrer"><span><strong>微信官方网站</strong><small>weixin.qq.com</small></span><b>↗</b></a>
+          <a class="official-link" href="https://open.weixin.qq.com/" target="_blank" rel="noopener noreferrer"><span><strong>微信开放平台</strong><small>open.weixin.qq.com</small></span><b>↗</b></a>
+          <a class="official-link" href="https://pay.weixin.qq.com/" target="_blank" rel="noopener noreferrer"><span><strong>微信支付商户平台</strong><small>pay.weixin.qq.com</small></span><b>↗</b></a>
+          <a class="official-link" href="https://pay.weixin.qq.com/doc/v3/merchant/4012791857" target="_blank" rel="noopener noreferrer"><span><strong>微信支付开发文档</strong><small>官方 API v3 文档</small></span><b>↗</b></a>
+        </div>
+      </section>
+
+      <section class="view" id="view-cooperation">
+        <div class="workspace-head"><div><h1>开发合作</h1><div class="subtle">技术集成、生态合作、产品共建与商务合作。</div></div></div>
+        <div class="tile"><div class="tile-icon">✦</div><h3>与 Skip 一起构建</h3><p>合作申请入口尚未连接到正式工单系统。正式开放后可提交合作方向、公司/团队名称和联系方式。</p><div class="mutedbox">暂时请通过网站所属项目的公开联系渠道沟通。当前页面没有虚构客服邮箱，也不会把你的联系方式发送到未知地址。</div></div>
+      </section>
+
+      <section class="view" id="view-rules">
+        <div class="workspace-head"><div><h1>使用规则与隐私说明</h1><div class="subtle">使用 Skip 时必须遵守适用法律法规及第三方平台规则。</div></div></div>
+        <div class="tile ruletext">
+          <h3>一、合法使用</h3><ul><li>不得利用 Skip 从事违法犯罪、诈骗、洗钱、侵犯知识产权或侵犯他人隐私的活动。</li><li>不得尝试未经授权访问系统、账号、服务器或第三方数据。</li><li>不得利用自动化功能绕过平台风控、身份验证、访问限制或商户审核。</li><li>用户须确保提交的资料、域名、账号及项目均由本人合法持有或获得授权。</li></ul>
+          <h3>二、人工授权与重要操作</h3><ul><li>实名认证、合同签署、支付、资金转移、账号授权和高影响发布操作须由用户本人确认。</li><li>Skip 不会要求用户在聊天中提供密码、短信验证码、私钥或完整银行卡信息。</li><li>自动化执行仅限已授权的连接器和允许的操作范围。</li></ul>
+          <h3>三、个人信息与安全</h3><ul><li>仅收集提供服务所必需的信息，并说明处理目的、保存期限、共享范围及删除渠道。</li><li>敏感身份核验应优先交由合规认证服务处理，不应在普通聊天或非必要数据库中保存身份证原件。</li><li>用户可以申请查询、更正或删除依法可删除的个人信息；法律要求留存的记录按规定处理。</li></ul>
+          <h3>四、服务边界</h3><p>AI 生成内容可能存在错误。涉及支付、法律、财务、商户准入和生产系统变更时，应以官方平台结果和专业意见为准。只有系统取得可验证的外部成功回执，才会标记任务完成。</p>
+          <div class="notice">本页面是产品规则草案，不替代正式法律审查。正式开放注册和收费前，需完善服务协议、隐私政策、退款规则、数据跨境评估及适用地区合规要求。</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="footer">Skip / Skipppay · AI 工作空间 · 仅在取得外部验证后显示任务完成</div>
+</div>
+
+<div class="modal-backdrop" id="authModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-brand"><span class="brandmark">S</span> SKIP ACCOUNT</div>
+    <h2 id="authTitle">欢迎来到 Skip</h2>
+    <p class="modal-desc">注册或登录后进入完整网站。也可以先体验测试版浏览。</p>
+    <div class="tabs"><button class="tab active" id="loginTab">登录</button><button class="tab" id="signupTab">注册账号</button></div>
+    <form id="authForm">
+      <div class="field"><label for="email">邮箱</label><input id="email" type="email" autocomplete="email" placeholder="请输入邮箱地址" required></div>
+      <div class="field"><label for="password">密码（至少 8 位）</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="请输入密码" required></div>
+      <div class="form-msg" id="authMsg" aria-live="polite"></div>
+      <div class="modal-actions"><button class="primary" id="authSubmit" type="submit">登录并进入网站</button><button class="test-btn" type="button" id="testBrowse">先浏览测试版</button></div>
+    </form>
+    <div class="modal-foot">账号由 Supabase Auth 管理。请勿向任何人提供密码或验证码。</div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm';
+const SUPABASE_URL='https://yexncvfssvkvzptzwhoi.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_fs-EZqSpfAZxa1EmHRli-Q_SpUn6XgX';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+let currentUser=null, testMode=false, authMode='login', modalOpen=true, scrollPromptLock=false;
+const modal=$('authModal');
+function showModal(message=''){modal.hidden=false;modal.style.display='grid';modalOpen=true;if(message)$('authMsg').textContent=message;}
+function hideModal(){modal.style.display='none';modalOpen=false;}
+function setMode(mode){authMode=mode;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('authTitle').textContent=mode==='login'?'欢迎回来':'创建 Skip 账号';$('authSubmit').textContent=mode==='login'?'登录并进入网站':'注册并创建账号';$('password').autocomplete=mode==='login'?'current-password':'new-password';$('authMsg').textContent='';}
+function enterTest(){testMode=true;$('testRibbon').classList.add('show');hideModal();}
+function setUser(user){currentUser=user||null;testMode=false;$('testRibbon').classList.remove('show');if(user){$('userChip').textContent=user.email||'已登录';$('headerAuth').textContent='账户已登录';$('profileEmail').textContent=user.email||'—';$('profileId').textContent=(user.id||'').slice(0,14)+'…';$('profileStatus').textContent='邮箱账号已登录';$('profileCreated').textContent=user.created_at?new Date(user.created_at).toLocaleDateString('zh-CN'):'—';hideModal();}else{$('userChip').textContent='访客浏览';$('headerAuth').textContent='注册 / 登录';$('profileEmail').textContent='未登录';$('profileId').textContent='—';$('profileStatus').textContent='—';$('profileCreated').textContent='—';showModal();}}
+function navigate(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));document.querySelectorAll('.navitem[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
+$('loginTab').onclick=()=>setMode('login');$('signupTab').onclick=()=>setMode('signup');
+$('testBrowse').onclick=()=>enterTest();
+$('headerAuth').onclick=()=>currentUser?navigate('profile'):showModal();
+$('logoutBtn').onclick=async()=>{const {error}=await supabase.auth.signOut();if(error){alert('退出失败：'+error.message);return;}setUser(null);navigate('home');};
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('email').value.trim();const password=$('password').value;const submit=$('authSubmit');submit.disabled=true;$('authMsg').textContent=authMode==='login'?'正在登录…':'正在创建账号…';try{if(authMode==='signup'){const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}});if(error)throw error;if(data.session){setUser(data.user);navigate('home');}else{$('authMsg').textContent='注册申请已提交。请打开邮箱中的验证链接，再返回本网站登录。';}}else{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;setUser(data.user);navigate('home');}}catch(err){$('authMsg').textContent=err.message||'认证失败，请稍后重试。';}finally{submit.disabled=false;}});
+$('resetPassword').onclick=async()=>{const email=currentUser?.email;if(!email){alert('请先登录。');return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});alert(error?'发送失败：'+error.message:'密码重置邮件已发送，请检查邮箱。');};
+$('sendTask').onclick=()=>{const value=$('taskInput').value.trim();if(!value)return;const log=$('chatlog');const user=document.createElement('div');user.className='bubble human';user.textContent=value;log.appendChild(user);const reply=document.createElement('div');reply.className='bubble bot';reply.textContent='已收到你的任务描述。但当前版本还没有接通正式 AI 任务执行引擎，所以不会声称已经开始执行。正式引擎接通后，我会先生成计划、列出资料要求，再调用已授权工具；需要本人认证或签约时会提供官方入口。';log.appendChild(reply);$('taskInput').value='';log.scrollTop=log.scrollHeight;};
+function guardTestBrowsing(e){if(currentUser||!testMode||!modalOpen===false)return;if(e.target.closest('#authModal'))return;e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();showModal('登录后即可使用此功能；也可以继续测试版浏览。');}
+document.addEventListener('click',guardTestBrowsing,true);
+window.addEventListener('scroll',()=>{if(currentUser||!testMode||modalOpen||scrollPromptLock)return;const nearTop=window.scrollY<=2;const nearBottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3;if(nearTop||nearBottom){scrollPromptLock=true;showModal('你正在使用测试版。注册登录后可进入正式网站。');setTimeout(()=>{scrollPromptLock=false;},900);}}, {passive:true});
+const {data:{session}}=await supabase.auth.getSession();setUser(session?.user||null);
+supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user){setUser(session.user);}else if(currentUser){setUser(null);}});
+if(!currentUser)showModal();
+</script>
+</body></html>
