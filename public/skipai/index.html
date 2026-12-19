@@ -241,7 +241,7 @@ $('loginTab').onclick=()=>setMode('login');$('signupTab').onclick=()=>setMode('s
 $('testBrowse').onclick=()=>enterTest();
 $('headerAuth').onclick=()=>currentUser?navigate('profile'):showModal();
 $('logoutBtn').onclick=async()=>{const {error}=await supabase.auth.signOut();if(error){alert('退出失败：'+error.message);return;}setUser(null);navigate('home');};
-$('allowAnalytics').onclick=()=>{analyticsConsent=true;localStorage.setItem('skip_analytics_consent','yes');$('analyticsNotice').hidden=true;analyticsTrackedUser=null;if(currentUser){trackActivity('analytics_consent');startAnalyticsForUser(currentUser);}};
+$('allowAnalytics').onclick=async()=>{analyticsConsent=true;localStorage.setItem('skip_analytics_consent','yes');$('analyticsNotice').hidden=true;analyticsTrackedUser=null;if(currentUser){await trackActivity('analytics_consent');analyticsTrackedUser=currentUser.id;await trackActivity('page_view',{label:'home'});}};
 document.addEventListener('click',e=>{if(!currentUser||!analyticsConsent)return;const el=e.target.closest('button,a,[data-view],[data-go]');if(!el||el.id==='allowAnalytics')return;const label=(el.getAttribute('aria-label')||el.textContent||el.id||el.tagName).trim().replace(/\s+/g,' ').slice(0,100);trackActivity('click',{label});});
 window.setInterval(()=>trackActivity('heartbeat'),30000);
 window.addEventListener('pagehide',()=>trackActivity('session_end'));
