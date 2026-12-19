@@ -28,6 +28,7 @@ main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:re
 .modal-backdrop{position:fixed;inset:0;z-index:100;background:#050916c9;backdrop-filter:blur(12px);display:grid;place-items:center;padding:16px}.modal{width:min(460px,100%);padding:25px;border:1px solid #50668e;border-radius:24px;background:linear-gradient(145deg,#192846,#17172e);box-shadow:0 30px 100px #0009}.modal-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}.modal h2{margin:17px 0 4px;font-size:25px}.modal-desc{color:var(--muted);font-size:12px;margin:0 0 17px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;border-radius:12px;background:#0b1428;margin-bottom:14px}.tab{border:0;border-radius:9px;background:transparent;color:#aebed9;padding:9px}.tab.active{background:#293d62;color:#fff}.field{margin:11px 0}.field label{display:block;color:#b7c7e1;font-size:11px;margin-bottom:5px}.form-msg{min-height:22px;color:#ffd59a;font-size:11px;margin:8px 0}.modal-actions{display:grid;gap:9px}.modal-actions button{width:100%}.test-btn{background:#172641;color:#d9e6ff;border:1px solid #3d547a;border-radius:12px;padding:10px;font-weight:750}.modal-foot{color:#8092b1;font-size:10px;text-align:center;margin-top:12px}
 @media(max-width:980px){.appgrid{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.side-label{display:none}.side-bottom{display:contents}.navitem{white-space:nowrap;width:auto;flex:none;padding:9px 11px}.ai-layout{grid-template-columns:1fr}.assistant-card{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}.mascot{min-height:150px}.mascot svg{width:140px}}
 @media(max-width:640px){.topbar{height:62px}.brand{font-size:18px}.user-chip{max-width:125px}.shell{padding-top:14px}.cards,.profile-grid,.link-list{grid-template-columns:1fr}.hero{padding:25px 20px}.hero h1{font-size:34px}.workspace-head{align-items:start;flex-direction:column}.assistant-card{grid-template-columns:112px 1fr}.mascot{min-height:130px}.mascot svg{width:112px}.section-head{align-items:start;flex-direction:column}.chatlog{min-height:260px}}
+.analytics-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;max-width:760px;margin:auto;padding:16px 18px;border:1px solid #52739b;border-radius:16px;background:linear-gradient(120deg,#172b49f5,#30254bf5);box-shadow:0 18px 60px #0008;color:#f7f8ff}.analytics-banner p{margin:0 0 10px;color:#cbd7ec;font-size:13px}.analytics-banner button{padding:9px 14px;border-radius:10px;background:linear-gradient(100deg,#63e9ff,#b39bff);color:#101629;font-weight:800}
 </style>
 </head>
 <body>
@@ -169,7 +170,7 @@ main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:re
         <div class="tile ruletext">
           <h3>一、合法使用</h3><ul><li>不得利用 Skip 从事违法犯罪、诈骗、洗钱、侵犯知识产权或侵犯他人隐私的活动。</li><li>不得尝试未经授权访问系统、账号、服务器或第三方数据。</li><li>不得利用自动化功能绕过平台风控、身份验证、访问限制或商户审核。</li><li>用户须确保提交的资料、域名、账号及项目均由本人合法持有或获得授权。</li></ul>
           <h3>二、人工授权与重要操作</h3><ul><li>实名认证、合同签署、支付、资金转移、账号授权和高影响发布操作须由用户本人确认。</li><li>Skip 不会要求用户在聊天中提供密码、短信验证码、私钥或完整银行卡信息。</li><li>自动化执行仅限已授权的连接器和允许的操作范围。</li></ul>
-          <h3>三、个人信息与安全</h3><ul><li>仅收集提供服务所必需的信息，并说明处理目的、保存期限、共享范围及删除渠道。</li><li>敏感身份核验应优先交由合规认证服务处理，不应在普通聊天或非必要数据库中保存身份证原件。</li><li>用户可以申请查询、更正或删除依法可删除的个人信息；法律要求留存的记录按规定处理。</li></ul>
+          <h3>三、个人信息与安全</h3><ul><li>仅收集提供服务所必需的信息，并说明处理目的、保存期限、共享范围及删除渠道。</li><li>经用户知悉并同意后，登录期间会记录页面访问、功能点击、使用时长、IP 地址和浏览器信息，用于账号安全、故障排查及服务改进；拒绝同意不会影响基础浏览。</li><li>敏感身份核验应优先交由合规认证服务处理，不应在普通聊天或非必要数据库中保存身份证原件。</li><li>用户可以申请查询、更正或删除依法可删除的个人信息；法律要求留存的记录按规定处理。</li></ul>
           <h3>四、服务边界</h3><p>AI 生成内容可能存在错误。涉及支付、法律、财务、商户准入和生产系统变更时，应以官方平台结果和专业意见为准。只有系统取得可验证的外部成功回执，才会标记任务完成。</p>
           <div class="notice">本页面是产品规则草案，不替代正式法律审查。正式开放注册和收费前，需完善服务协议、隐私政策、退款规则、数据跨境评估及适用地区合规要求。</div>
         </div>
@@ -179,6 +180,7 @@ main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:re
   <div class="footer">Skip / Skipppay · AI 工作空间 · 仅在取得外部验证后显示任务完成</div>
 </div>
 
+<div class="analytics-banner" id="analyticsNotice" hidden><p>隐私提示：为保障账号安全和改进服务，登录后可选择允许记录页面访问、功能点击、使用时长、IP 地址及浏览器信息。你可以选择暂不统计；确认后才会开始采集。</p><button id="allowAnalytics" type="button">我已知悉并同意统计</button></div>
 <div class="modal-backdrop" id="authModal">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div class="modal-brand"><span class="brandmark">S</span> SKIP ACCOUNT</div>
@@ -202,19 +204,47 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_fs-EZqSpfAZxa1EmHRli-Q_SpUn6XgX';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 let currentUser=null, testMode=false, authMode='login', modalOpen=true, scrollPromptLock=false;
+let analyticsConsent=localStorage.getItem('skip_analytics_consent')==='yes';
+let analyticsTrackedUser=null;
+let analyticsSessionKey=sessionStorage.getItem('skip_analytics_session')||crypto.randomUUID();
+sessionStorage.setItem('skip_analytics_session',analyticsSessionKey);
+let analyticsStartedAt=Number(sessionStorage.getItem('skip_analytics_started_at')||Date.now());
+sessionStorage.setItem('skip_analytics_started_at',String(analyticsStartedAt));
+async function trackActivity(eventName,extra={}){
+  if(!currentUser||!analyticsConsent)return;
+  try{
+    const {data:{session}}=await supabase.auth.getSession();
+    if(!session?.access_token)return;
+    const label=typeof extra.label==='string'?extra.label.slice(0,100):undefined;
+    await fetch(SUPABASE_URL+'/functions/v1/track-activity',{
+      method:'POST',keepalive:eventName==='session_end',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},
+      body:JSON.stringify({event_name:eventName,session_key:analyticsSessionKey,page_path:location.pathname+(label?'#'+label:''),duration_ms:Math.max(0,Date.now()-analyticsStartedAt),label})
+    });
+  }catch(err){console.warn('访问统计暂时不可用');}
+}
+function startAnalyticsForUser(u){
+  if(!u||!analyticsConsent||analyticsTrackedUser===u.id)return;
+  analyticsTrackedUser=u.id;
+  trackActivity('page_view',{label:'home'});
+}
 const modal=$('authModal');
 function showModal(message=''){modal.hidden=false;modal.style.display='grid';modalOpen=true;if(message)$('authMsg').textContent=message;}
 function hideModal(){modal.style.display='none';modalOpen=false;}
 function setMode(mode){authMode=mode;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('authTitle').textContent=mode==='login'?'欢迎回来':'创建 Skip 账号';$('authSubmit').textContent=mode==='login'?'登录并进入网站':'注册并创建账号';$('password').autocomplete=mode==='login'?'current-password':'new-password';$('authMsg').textContent='';}
 function enterTest(){testMode=true;$('testRibbon').classList.add('show');hideModal();}
-function setUser(user){currentUser=user||null;testMode=false;$('testRibbon').classList.remove('show');if(user){$('userChip').textContent=user.email||'已登录';$('headerAuth').textContent='账户已登录';$('profileEmail').textContent=user.email||'—';$('profileId').textContent=(user.id||'').slice(0,14)+'…';$('profileStatus').textContent='邮箱账号已登录';$('profileCreated').textContent=user.created_at?new Date(user.created_at).toLocaleDateString('zh-CN'):'—';hideModal();}else{$('userChip').textContent='访客浏览';$('headerAuth').textContent='注册 / 登录';$('profileEmail').textContent='未登录';$('profileId').textContent='—';$('profileStatus').textContent='—';$('profileCreated').textContent='—';showModal();}}
-function navigate(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));document.querySelectorAll('.navitem[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'});}
+function setUser(user){currentUser=user||null;testMode=false;$('testRibbon').classList.remove('show');if(user){$('userChip').textContent=user.email||'已登录';$('headerAuth').textContent='账户已登录';$('profileEmail').textContent=user.email||'—';$('profileId').textContent=(user.id||'').slice(0,14)+'…';$('profileStatus').textContent='邮箱账号已登录';$('profileCreated').textContent=user.created_at?new Date(user.created_at).toLocaleDateString('zh-CN'):'—';hideModal();if(analyticsConsent){$('analyticsNotice').hidden=true;startAnalyticsForUser(user);}else{$('analyticsNotice').hidden=false;}}else{$('analyticsNotice').hidden=true;analyticsTrackedUser=null;$('userChip').textContent='访客浏览';$('headerAuth').textContent='注册 / 登录';$('profileEmail').textContent='未登录';$('profileId').textContent='—';$('profileStatus').textContent='—';$('profileCreated').textContent='—';showModal();}}
+function navigate(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));document.querySelectorAll('.navitem[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'});trackActivity('page_view',{label:view});}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
 $('loginTab').onclick=()=>setMode('login');$('signupTab').onclick=()=>setMode('signup');
 $('testBrowse').onclick=()=>enterTest();
 $('headerAuth').onclick=()=>currentUser?navigate('profile'):showModal();
 $('logoutBtn').onclick=async()=>{const {error}=await supabase.auth.signOut();if(error){alert('退出失败：'+error.message);return;}setUser(null);navigate('home');};
+$('allowAnalytics').onclick=()=>{analyticsConsent=true;localStorage.setItem('skip_analytics_consent','yes');$('analyticsNotice').hidden=true;analyticsTrackedUser=null;if(currentUser){trackActivity('analytics_consent');startAnalyticsForUser(currentUser);}};
+document.addEventListener('click',e=>{if(!currentUser||!analyticsConsent)return;const el=e.target.closest('button,a,[data-view],[data-go]');if(!el||el.id==='allowAnalytics')return;const label=(el.getAttribute('aria-label')||el.textContent||el.id||el.tagName).trim().replace(/\s+/g,' ').slice(0,100);trackActivity('click',{label});});
+window.setInterval(()=>trackActivity('heartbeat'),30000);
+window.addEventListener('pagehide',()=>trackActivity('session_end'));
 $('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('email').value.trim();const password=$('password').value;const submit=$('authSubmit');submit.disabled=true;$('authMsg').textContent=authMode==='login'?'正在登录…':'正在创建账号…';try{if(authMode==='signup'){const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}});if(error)throw error;if(data.session){setUser(data.user);navigate('home');}else{$('authMsg').textContent='注册申请已提交。请打开邮箱中的验证链接，再返回本网站登录。';}}else{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;setUser(data.user);navigate('home');}}catch(err){$('authMsg').textContent=err.message||'认证失败，请稍后重试。';}finally{submit.disabled=false;}});
 $('resetPassword').onclick=async()=>{const email=currentUser?.email;if(!email){alert('请先登录。');return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});alert(error?'发送失败：'+error.message:'密码重置邮件已发送，请检查邮箱。');};
 $('sendTask').onclick=()=>{const value=$('taskInput').value.trim();if(!value)return;const log=$('chatlog');const user=document.createElement('div');user.className='bubble human';user.textContent=value;log.appendChild(user);const reply=document.createElement('div');reply.className='bubble bot';reply.textContent='已收到你的任务描述。但当前版本还没有接通正式 AI 任务执行引擎，所以不会声称已经开始执行。正式引擎接通后，我会先生成计划、列出资料要求，再调用已授权工具；需要本人认证或签约时会提供官方入口。';log.appendChild(reply);$('taskInput').value='';log.scrollTop=log.scrollHeight;};
