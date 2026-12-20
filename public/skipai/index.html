@@ -299,13 +299,11 @@ $('sendTask').onclick=async()=>{
   const log=$('chatlog');const user=document.createElement('div');user.className='bubble human';user.textContent=value;log.appendChild(user);
   try{
     const plan=buildTaskPlan(value);
-    const {data,error}=await supabase.from('tasks').insert({owner_id:currentUser.id,goal:value,status:'draft',plan}).select('id').single();
+    const {data:taskId,error}=await supabase.rpc('create_task_with_steps',{p_goal:value,p_plan:plan});
     if(error)throw error;
-    const steps=plan.map((step,index)=>({task_id:data.id,step_no:index+1,tool_name:step.tool_name,input_summary:step.input_summary,status:'pending'}));
-    const {error:stepError}=await supabase.from('task_steps').insert(steps);
-    if(stepError)throw stepError;
+    if(!taskId)throw new Error('任务已提交但未返回任务编号，请刷新任务列表核对。');
     const reply=document.createElement('div');reply.className='bubble bot';
-    reply.textContent='已为任务 '+data.id.slice(0,8)+' 生成并保存 '+plan.length+' 个步骤。当前版本完成的是需求拆解和计划保存；外部网站登录、付款、发布和真实系统变更尚未自动执行，涉及账号授权或资金的环节会保留人工确认。';
+    reply.textContent='已为任务 '+taskId.slice(0,8)+' 生成并保存 '+plan.length+' 个步骤。当前版本完成的是需求拆解和计划保存；外部网站登录、付款、发布和真实系统变更尚未自动执行，涉及账号授权或资金的环节会保留人工确认。';
     log.appendChild(reply);$('taskInput').value='';await loadTaskRecords();
   }catch(err){const reply=document.createElement('div');reply.className='bubble bot';reply.textContent='任务保存失败：'+(err.message||'请稍后重试');log.appendChild(reply);}
   finally{button.disabled=false;log.scrollTop=log.scrollHeight;}
