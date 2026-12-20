@@ -84,6 +84,10 @@ main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:re
             <div class="chat-top"><strong>✧ 与 Skip 对话</strong><span class="online">● 工作台预览</span></div>
             <div class="chatlog" id="chatlog"><div class="bubble bot">你好！我是 Skip。你可以告诉我想创建什么、接入什么平台，或希望自动完成哪项工作。<br><br>我会区分：可以自动完成的步骤、需要你提供的普通资料，以及必须由你本人在官方平台完成的认证和授权。</div></div>
             <div class="composer"><textarea id="taskInput" placeholder="例如：帮我接入支付宝支付，检查资料、生成代码并部署到网站……"></textarea><div class="compose-row"><span class="subtle">目前任务引擎尚未正式接通</span><button class="primary" id="sendTask">提交任务 ↗</button></div></div>
+            <div class="task-records tile" style="margin:14px;border-radius:16px">
+              <div class="section-head" style="margin:0 0 10px"><div><h2 style="font-size:16px">最近任务</h2><p>已保存的任务草稿会在登录后保留</p></div><button class="secondary" id="refreshTasks" type="button">刷新</button></div>
+              <div id="taskRecordList" class="subtle">登录后显示你的任务记录。</div>
+            </div>
           </div>
           <aside class="assistant-card">
             <div class="mascot" aria-label="Skip Q版动漫女性助手形象">
@@ -234,7 +238,7 @@ function showModal(message=''){modal.hidden=false;modal.style.display='grid';mod
 function hideModal(){modal.style.display='none';modalOpen=false;}
 function setMode(mode){authMode=mode;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('authTitle').textContent=mode==='login'?'欢迎回来':'创建 Skip 账号';$('authSubmit').textContent=mode==='login'?'登录并进入网站':'注册并创建账号';$('password').autocomplete=mode==='login'?'current-password':'new-password';$('authMsg').textContent='';}
 function enterTest(){testMode=true;$('testRibbon').classList.add('show');hideModal();}
-function setUser(user){if((user?.id||null)!==(currentUser?.id||null)){analyticsSessionOwner=user?.id||null;analyticsSessionKey=crypto.randomUUID();sessionStorage.setItem('skip_analytics_session',analyticsSessionKey);analyticsStartedAt=Date.now();sessionStorage.setItem('skip_analytics_started_at',String(analyticsStartedAt));analyticsTrackedUser=null;}currentUser=user||null;testMode=false;$('testRibbon').classList.remove('show');if(user){$('userChip').textContent=user.email||'已登录';$('headerAuth').textContent='账户已登录';$('profileEmail').textContent=user.email||'—';$('profileId').textContent=(user.id||'').slice(0,14)+'…';$('profileStatus').textContent='邮箱账号已登录';$('profileCreated').textContent=user.created_at?new Date(user.created_at).toLocaleDateString('zh-CN'):'—';hideModal();if(analyticsConsent){$('analyticsNotice').hidden=true;startAnalyticsForUser(user);}else{$('analyticsNotice').hidden=false;}}else{$('analyticsNotice').hidden=true;analyticsTrackedUser=null;$('userChip').textContent='访客浏览';$('headerAuth').textContent='注册 / 登录';$('profileEmail').textContent='未登录';$('profileId').textContent='—';$('profileStatus').textContent='—';$('profileCreated').textContent='—';showModal();}}
+function setUser(user){if((user?.id||null)!==(currentUser?.id||null)){analyticsSessionOwner=user?.id||null;analyticsSessionKey=crypto.randomUUID();sessionStorage.setItem('skip_analytics_session',analyticsSessionKey);analyticsStartedAt=Date.now();sessionStorage.setItem('skip_analytics_started_at',String(analyticsStartedAt));analyticsTrackedUser=null;}currentUser=user||null;testMode=false;$('testRibbon').classList.remove('show');if(user){$('userChip').textContent=user.email||'已登录';$('headerAuth').textContent='账户已登录';$('profileEmail').textContent=user.email||'—';$('profileId').textContent=(user.id||'').slice(0,14)+'…';$('profileStatus').textContent='邮箱账号已登录';$('profileCreated').textContent=user.created_at?new Date(user.created_at).toLocaleDateString('zh-CN'):'—';hideModal();if(analyticsConsent){$('analyticsNotice').hidden=true;startAnalyticsForUser(user);}else{$('analyticsNotice').hidden=false;}loadTaskRecords();}else{$('analyticsNotice').hidden=true;analyticsTrackedUser=null;$('userChip').textContent='访客浏览';$('headerAuth').textContent='注册 / 登录';$('profileEmail').textContent='未登录';$('profileId').textContent='—';$('profileStatus').textContent='—';$('profileCreated').textContent='—';showModal();}}
 function navigate(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));document.querySelectorAll('.navitem[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'});trackActivity('page_view',{label:view});}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
@@ -248,7 +252,36 @@ window.setInterval(()=>trackActivity('heartbeat'),30000);
 window.addEventListener('pagehide',()=>trackActivity('session_end'));
 $('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('email').value.trim();const password=$('password').value;const submit=$('authSubmit');submit.disabled=true;$('authMsg').textContent=authMode==='login'?'正在登录…':'正在创建账号…';try{if(authMode==='signup'){const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}});if(error)throw error;if(data.session){setUser(data.user);navigate('home');}else{$('authMsg').textContent='注册申请已提交。请打开邮箱中的验证链接，再返回本网站登录。';}}else{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;setUser(data.user);navigate('home');}}catch(err){$('authMsg').textContent=err.message||'认证失败，请稍后重试。';}finally{submit.disabled=false;}});
 $('resetPassword').onclick=async()=>{const email=currentUser?.email;if(!email){alert('请先登录。');return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});alert(error?'发送失败：'+error.message:'密码重置邮件已发送，请检查邮箱。');};
-$('sendTask').onclick=()=>{const value=$('taskInput').value.trim();if(!value)return;const log=$('chatlog');const user=document.createElement('div');user.className='bubble human';user.textContent=value;log.appendChild(user);const reply=document.createElement('div');reply.className='bubble bot';reply.textContent='已收到你的任务描述。但当前版本还没有接通正式 AI 任务执行引擎，所以不会声称已经开始执行。正式引擎接通后，我会先生成计划、列出资料要求，再调用已授权工具；需要本人认证或签约时会提供官方入口。';log.appendChild(reply);$('taskInput').value='';log.scrollTop=log.scrollHeight;};
+async function loadTaskRecords(){
+  const box=$('taskRecordList'); if(!box)return;
+  if(!currentUser){box.textContent='登录后显示你的任务记录。';return;}
+  box.textContent='正在读取…';
+  const {data,error}=await supabase.from('tasks').select('id,goal,status,created_at').eq('owner_id',currentUser.id).order('created_at',{ascending:false}).limit(10);
+  if(error){box.textContent='任务记录暂时无法读取：'+error.message;return;}
+  box.replaceChildren();
+  if(!data?.length){box.textContent='还没有保存的任务。提交一个目标即可建立任务草稿。';return;}
+  for(const item of data){
+    const row=document.createElement('div');row.style.cssText='padding:10px 0;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;gap:12px;align-items:flex-start';
+    const detail=document.createElement('div');detail.style.cssText='min-width:0;flex:1';
+    const goal=document.createElement('div');goal.textContent=item.goal;goal.style.cssText='color:#e7efff;overflow-wrap:anywhere';
+    const meta=document.createElement('div');meta.className='subtle';meta.textContent=new Date(item.created_at).toLocaleString('zh-CN')+' · '+item.status;
+    detail.append(goal,meta);const id=document.createElement('code');id.textContent=item.id.slice(0,8);id.style.color='#8deaff';row.append(detail,id);box.append(row);
+  }
+}
+$('refreshTasks').onclick=loadTaskRecords;
+$('sendTask').onclick=async()=>{
+  const value=$('taskInput').value.trim();if(!value)return;
+  if(!currentUser){showModal('请先注册或登录，再保存任务。');return;}
+  const button=$('sendTask');button.disabled=true;
+  const log=$('chatlog');const user=document.createElement('div');user.className='bubble human';user.textContent=value;log.appendChild(user);
+  try{
+    const {data,error}=await supabase.from('tasks').insert({owner_id:currentUser.id,goal:value,status:'draft'}).select('id').single();
+    if(error)throw error;
+    const reply=document.createElement('div');reply.className='bubble bot';reply.textContent='任务草稿已保存，编号 '+data.id.slice(0,8)+'。当前 AI 自动执行引擎尚未接通，因此这一步只完成了安全保存，没有调用外部工具或产生费用。';log.appendChild(reply);
+    $('taskInput').value='';await loadTaskRecords();
+  }catch(err){const reply=document.createElement('div');reply.className='bubble bot';reply.textContent='保存失败：'+(err.message||'请稍后重试');log.appendChild(reply);}
+  finally{button.disabled=false;log.scrollTop=log.scrollHeight;}
+};
 function guardTestBrowsing(e){if(currentUser||!testMode||modalOpen)return;if(e.target.closest('#authModal'))return;e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();showModal('登录后即可使用此功能；也可以继续测试版浏览。');}
 document.addEventListener('click',guardTestBrowsing,true);
 window.addEventListener('scroll',()=>{if(currentUser||!testMode||modalOpen||scrollPromptLock)return;const nearTop=window.scrollY<=2;const nearBottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3;if(nearTop||nearBottom){scrollPromptLock=true;showModal('你正在使用测试版。注册登录后可进入正式网站。');setTimeout(()=>{scrollPromptLock=false;},900);}}, {passive:true});
