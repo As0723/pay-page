@@ -141,8 +141,8 @@ main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:re
         <div class="section-head"><div><h2>连接并测试模型</h2><p>使用你自己在供应商处创建的 API Key；只在本次页面会话中使用。</p></div></div>
         <div class="tile" id="modelConnectPanel">
           <div class="profile-grid">
-            <div class="field"><label for="modelProvider">模型供应商</label><select id="modelProvider"><option value="openai">OpenAI · ChatGPT API</option><option value="doubao">豆包 · 火山方舟</option><option value="qwen">通义千问 · 阿里云百炼</option><option value="anthropic">Claude · Anthropic API</option><option value="gemini">Gemini · Google AI Studio</option><option value="groq">Groq · 免费层视账户而定</option><option value="openrouter">OpenRouter · 含免费模型</option><option value="mistral">Mistral AI</option><option value="sambanova">SambaNova</option><option value="vercel">Vercel AI Gateway</option></select></div>
-            <div class="field"><label for="modelId">模型 ID / Endpoint ID</label><input id="modelId" autocomplete="off" spellcheck="false" placeholder="填写供应商控制台提供的准确模型 ID"></div>
+            <div class="field"><label for="modelProvider">模型供应商</label><select id="modelProvider"><option value="openai">OpenAI · ChatGPT API</option><option value="doubao">豆包 · 火山方舟</option><option value="qwen">通义千问 · 阿里云百炼</option><option value="anthropic">Claude · Anthropic API</option><option value="gemini">Gemini · Google AI Studio</option><option value="groq">Groq · 免费层视账户而定</option><option value="openrouter">OpenRouter · 含免费模型</option><option value="mistral">Mistral AI</option><option value="sambanova">SambaNova</option><option value="vercel">Vercel AI Gateway</option><option value="deepseek">DeepSeek</option><option value="kimi">Kimi / Moonshot</option><option value="zhipu">智谱 GLM</option><option value="siliconflow">SiliconFlow</option><option value="modelscope">ModelScope</option><option value="cerebras">Cerebras</option><option value="fireworks">Fireworks AI</option><option value="together">Together AI</option><option value="novita">Novita AI</option><option value="nvidia">NVIDIA NIM</option><option value="byteplus">BytePlus Ark</option><option value="qwen_intl">Qwen 国际站</option></select></div>
+            <div class="field"><label for="modelId">模型 ID / Endpoint ID</label><input id="modelId" list="modelCatalog" autocomplete="off" spellcheck="false" placeholder="填写模型 ID，或自动获取模型列表"><datalist id="modelCatalog"></datalist><button class="secondary" id="loadModelCatalog" type="button">自动获取模型列表</button><div id="modelCatalogStatus" class="subtle" style="margin-top:6px">不同供应商开放的模型列表能力不同；无法列出时可手动填写官方模型 ID。</div></div>
           </div>
           <div class="field"><label for="modelApiKey">你自己的 API Key</label><input id="modelApiKey" type="password" autocomplete="new-password" placeholder="仅本次页面会话使用，不会保存到 Skip"></div>
           <div class="field"><label for="modelPrompt">发送测试消息</label><textarea id="modelPrompt" rows="3" placeholder="请输入要发送给所选模型的内容">你好，请用中文简要介绍你自己。</textarea></div>
@@ -251,6 +251,7 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 let currentUser=null, testMode=false, authMode='login', modalOpen=true, scrollPromptLock=false;
 let activeModelConnection=null;
+let activeModelMessages=[];
 let analyticsConsent=localStorage.getItem('skip_analytics_consent')==='yes';
 let analyticsTrackedUser=null;
 let analyticsSessionOwner=null;
@@ -281,7 +282,7 @@ function showModal(message=''){modal.hidden=false;modal.style.display='grid';mod
 function hideModal(){modal.style.display='none';modalOpen=false;}
 function setMode(mode){authMode=mode;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('authTitle').textContent=mode==='login'?'欢迎回来':'创建 Skip 账号';$('authSubmit').textContent=mode==='login'?'登录并进入网站':'注册并创建账号';$('password').autocomplete=mode==='login'?'current-password':'new-password';$('authMsg').textContent='';}
 function enterTest(){testMode=true;$('testRibbon').classList.add('show');hideModal();}
-function setUser(user){if((user?.id||null)!==(currentUser?.id||null)){analyticsSessionOwner=user?.id||null;analyticsSessionKey=crypto.randomUUID();sessionStorage.setItem('skip_analytics_session',analyticsSessionKey);analyticsStartedAt=Date.now();sessionStorage.setItem('skip_analytics_started_at',String(analyticsStartedAt));analyticsTrackedUser=null;}currentUser=user||null;if(!user){activeModelConnection=null;if($('modelApiKey'))$('modelApiKey').value='';if($('activeModelStatus'))$('activeModelStatus').textContent='● 尚未连接模型';}testMode=false;$('testRibbon').classList.remove('show');if(user){$('userChip').textContent=user.email||'已登录';$('headerAuth').textContent='账户已登录';$('profileEmail').textContent=user.email||'—';$('profileId').textContent=(user.id||'').slice(0,14)+'…';$('profileStatus').textContent='邮箱账号已登录';$('profileCreated').textContent=user.created_at?new Date(user.created_at).toLocaleDateString('zh-CN'):'—';hideModal();if(analyticsConsent){$('analyticsNotice').hidden=true;startAnalyticsForUser(user);}else{$('analyticsNotice').hidden=false;}loadTaskRecords();}else{$('analyticsNotice').hidden=true;analyticsTrackedUser=null;$('userChip').textContent='访客浏览';$('headerAuth').textContent='注册 / 登录';$('profileEmail').textContent='未登录';$('profileId').textContent='—';$('profileStatus').textContent='—';$('profileCreated').textContent='—';showModal();}}
+function setUser(user){if((user?.id||null)!==(currentUser?.id||null)){analyticsSessionOwner=user?.id||null;analyticsSessionKey=crypto.randomUUID();sessionStorage.setItem('skip_analytics_session',analyticsSessionKey);analyticsStartedAt=Date.now();sessionStorage.setItem('skip_analytics_started_at',String(analyticsStartedAt));analyticsTrackedUser=null;}currentUser=user||null;if(!user){activeModelConnection=null;activeModelMessages=[];if($('modelApiKey'))$('modelApiKey').value='';if($('activeModelStatus'))$('activeModelStatus').textContent='● 尚未连接模型';}testMode=false;$('testRibbon').classList.remove('show');if(user){$('userChip').textContent=user.email||'已登录';$('headerAuth').textContent='账户已登录';$('profileEmail').textContent=user.email||'—';$('profileId').textContent=(user.id||'').slice(0,14)+'…';$('profileStatus').textContent='邮箱账号已登录';$('profileCreated').textContent=user.created_at?new Date(user.created_at).toLocaleDateString('zh-CN'):'—';hideModal();if(analyticsConsent){$('analyticsNotice').hidden=true;startAnalyticsForUser(user);}else{$('analyticsNotice').hidden=false;}loadTaskRecords();}else{$('analyticsNotice').hidden=true;analyticsTrackedUser=null;$('userChip').textContent='访客浏览';$('headerAuth').textContent='注册 / 登录';$('profileEmail').textContent='未登录';$('profileId').textContent='—';$('profileStatus').textContent='—';$('profileCreated').textContent='—';showModal();}}
 function navigate(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));document.querySelectorAll('.navitem[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'});trackActivity('page_view',{label:view});}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
@@ -334,29 +335,49 @@ async function loadTaskRecords(){
   }
 }
 $('refreshTasks').onclick=loadTaskRecords;
-async function invokeConnectedModel(prompt,connection=activeModelConnection){
+async function invokeConnectedModel(prompt,connection=activeModelConnection,messages=null){
   if(!connection)throw new Error('尚未连接模型，请先到多模型中心连接。');
   const {data:{session}}=await supabase.auth.getSession();
   if(!session?.access_token)throw new Error('登录状态已失效，请重新登录。');
   const response=await fetch(SUPABASE_URL+'/functions/v1/model-proxy',{
     method:'POST',
     headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},
-    body:JSON.stringify({provider:connection.provider,model:connection.model,apiKey:connection.apiKey,messages:[{role:'user',content:prompt}]})
+    body:JSON.stringify({provider:connection.provider,model:connection.model,apiKey:connection.apiKey,messages:messages||[{role:'user',content:prompt}]})
   });
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok)throw new Error(result.error||'模型调用失败，请核对供应商 Key 和模型 ID。');
   return result;
 }
 const modelProvider=$('modelProvider'), modelKey=$('modelApiKey'), modelId=$('modelId'), modelPrompt=$('modelPrompt'), modelResult=$('modelResult'), sendModelPrompt=$('sendModelPrompt');
-$('clearModelKey').onclick=()=>{modelKey.value='';activeModelConnection=null;$('activeModelStatus').textContent='● 尚未连接模型';modelKey.focus();modelResult.textContent='已清除页面中的 API Key，并断开当前页面会话中的模型连接。';};
+$('loadModelCatalog').onclick=async()=>{
+  const key=modelKey.value.trim();
+  if(!currentUser){showModal('请先登录 Skip 账号。');return;}
+  if(!key){$('modelCatalogStatus').textContent='请先填写供应商 API Key。';return;}
+  const btn=$('loadModelCatalog');btn.disabled=true;$('modelCatalogStatus').textContent='正在向供应商查询可用模型…';
+  try{
+    const {data:{session}}=await supabase.auth.getSession();
+    if(!session?.access_token)throw new Error('登录状态已失效，请重新登录。');
+    const response=await fetch(SUPABASE_URL+'/functions/v1/model-proxy',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'list_models',provider:modelProvider.value,apiKey:key})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||!result.ok)throw new Error(result.error||'供应商未返回模型列表');
+    const catalog=$('modelCatalog');catalog.replaceChildren();
+    result.models.forEach(m=>{const option=document.createElement('option');option.value=m.id;option.label=m.name||m.id;catalog.append(option);});
+    $('modelCatalogStatus').textContent='已获取 '+result.models.length+' 个模型。点击模型 ID 输入框即可选择。';
+    if(result.models.length===1)modelId.value=result.models[0].id;
+  }catch(err){$('modelCatalogStatus').textContent='获取失败：'+(err.message||'请手动填写模型 ID');}
+  finally{btn.disabled=false;}
+};
+modelProvider.addEventListener('change',()=>{$('modelCatalog').replaceChildren();$('modelCatalogStatus').textContent='已切换供应商，请填写对应 Key 后获取模型列表。'});
+
+$('clearModelKey').onclick=()=>{modelKey.value='';activeModelConnection=null;activeModelMessages=[];$('activeModelStatus').textContent='● 尚未连接模型';modelKey.focus();modelResult.textContent='已清除页面中的 API Key，并断开当前页面会话中的模型连接。';};
 sendModelPrompt.onclick=async()=>{
   const key=modelKey.value.trim(), model=modelId.value.trim(), prompt=modelPrompt.value.trim();
   if(!currentUser){showModal('请先登录 Skip 账号，再连接模型。');return;}
   if(!key||!model||!prompt){modelResult.textContent='请填写 API Key、模型 ID 和测试消息。';return;}
-  activeModelConnection=null;$('activeModelStatus').textContent='● 正在连接模型…';sendModelPrompt.disabled=true;modelResult.textContent='正在连接供应商并等待模型响应…';
+  activeModelConnection=null;activeModelMessages=[];$('activeModelStatus').textContent='● 正在连接模型…';sendModelPrompt.disabled=true;modelResult.textContent='正在连接供应商并等待模型响应…';
   try{
     const result=await invokeConnectedModel(prompt,{provider:modelProvider.value,model,apiKey:key});
-    activeModelConnection={provider:modelProvider.value,model,apiKey:key};
+    activeModelConnection={provider:modelProvider.value,model,apiKey:key};activeModelMessages=[{role:'user',content:prompt},{role:'assistant',content:result.text||''}];
     $('activeModelStatus').textContent='● 已连接：'+modelProvider.options[modelProvider.selectedIndex].text+' / '+model;
     modelResult.replaceChildren();
     const title=document.createElement('strong');title.textContent='调用成功 · '+result.provider+' / '+result.model;
@@ -382,7 +403,9 @@ $('sendTask').onclick=async()=>{
     reply.textContent='已为任务 '+taskId.slice(0,8)+' 生成并保存 '+plan.length+' 个步骤。';
     if(activeModelConnection){
       try{
-        const ai=await invokeConnectedModel(value);
+        activeModelMessages.push({role:'user',content:value});if(activeModelMessages.length>20)activeModelMessages=activeModelMessages.slice(-20);
+        const ai=await invokeConnectedModel(value,activeModelConnection,activeModelMessages);
+        activeModelMessages.push({role:'assistant',content:ai.text||''});if(activeModelMessages.length>20)activeModelMessages=activeModelMessages.slice(-20);
         reply.textContent+='\n\n【'+ai.provider+' / '+ai.model+'】\n'+(ai.text||'模型没有返回文本内容');
       }catch(modelErr){reply.textContent+='\n\n模型调用失败：'+(modelErr.message||'请检查授权和额度')+'。任务计划仍已保存。';}
     }else{
