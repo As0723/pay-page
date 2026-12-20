@@ -149,6 +149,7 @@ main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:re
           <div class="compose-row"><span class="subtle">Key 通过登录态保护的服务端代理转发，不写入数据库或浏览器存储。</span><div style="display:flex;gap:8px"><button class="secondary" id="clearModelKey" type="button">清除 Key</button><button class="primary" id="sendModelPrompt" type="button">连接并发送 ↗</button></div></div>
           <div class="notice">请只使用你本人有权使用的 API Key。供应商会按其规则直接向你的账户计量或收费；Skip 不代购、不代收。免费额度和模型 ID 以供应商控制台为准。</div>
           <div id="modelResult" class="mutedbox" aria-live="polite">尚未发送请求。填写模型 ID 和自己的 Key 后即可测试真实模型调用。</div>
+          <div class="section-head" style="margin-top:18px"><div><h2 style="font-size:16px">最近模型用量</h2><p>只记录供应商返回的 Token 数量和调用信息，不保存聊天内容或 API Key。</p></div><button class="secondary" id="refreshModelUsage" type="button">刷新用量</button></div><div id="modelUsageList" class="mutedbox">登录后显示最近调用记录。</div>
         </div>
         <div class="section-head"><div><h2>连接规则</h2><p>每个模型单独授权、单独计量，用户自行承担供应商账单。</p></div></div>
         <div class="tile ruletext">
@@ -282,7 +283,7 @@ function showModal(message=''){modal.hidden=false;modal.style.display='grid';mod
 function hideModal(){modal.style.display='none';modalOpen=false;}
 function setMode(mode){authMode=mode;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('authTitle').textContent=mode==='login'?'欢迎回来':'创建 Skip 账号';$('authSubmit').textContent=mode==='login'?'登录并进入网站':'注册并创建账号';$('password').autocomplete=mode==='login'?'current-password':'new-password';$('authMsg').textContent='';}
 function enterTest(){testMode=true;$('testRibbon').classList.add('show');hideModal();}
-function setUser(user){if((user?.id||null)!==(currentUser?.id||null)){analyticsSessionOwner=user?.id||null;analyticsSessionKey=crypto.randomUUID();sessionStorage.setItem('skip_analytics_session',analyticsSessionKey);analyticsStartedAt=Date.now();sessionStorage.setItem('skip_analytics_started_at',String(analyticsStartedAt));analyticsTrackedUser=null;}currentUser=user||null;if(!user){activeModelConnection=null;activeModelMessages=[];if($('modelApiKey'))$('modelApiKey').value='';if($('activeModelStatus'))$('activeModelStatus').textContent='● 尚未连接模型';}testMode=false;$('testRibbon').classList.remove('show');if(user){$('userChip').textContent=user.email||'已登录';$('headerAuth').textContent='账户已登录';$('profileEmail').textContent=user.email||'—';$('profileId').textContent=(user.id||'').slice(0,14)+'…';$('profileStatus').textContent='邮箱账号已登录';$('profileCreated').textContent=user.created_at?new Date(user.created_at).toLocaleDateString('zh-CN'):'—';hideModal();if(analyticsConsent){$('analyticsNotice').hidden=true;startAnalyticsForUser(user);}else{$('analyticsNotice').hidden=false;}loadTaskRecords();}else{$('analyticsNotice').hidden=true;analyticsTrackedUser=null;$('userChip').textContent='访客浏览';$('headerAuth').textContent='注册 / 登录';$('profileEmail').textContent='未登录';$('profileId').textContent='—';$('profileStatus').textContent='—';$('profileCreated').textContent='—';showModal();}}
+function setUser(user){if((user?.id||null)!==(currentUser?.id||null)){analyticsSessionOwner=user?.id||null;analyticsSessionKey=crypto.randomUUID();sessionStorage.setItem('skip_analytics_session',analyticsSessionKey);analyticsStartedAt=Date.now();sessionStorage.setItem('skip_analytics_started_at',String(analyticsStartedAt));analyticsTrackedUser=null;}currentUser=user||null;if(!user){activeModelConnection=null;activeModelMessages=[];if($('modelApiKey'))$('modelApiKey').value='';if($('activeModelStatus'))$('activeModelStatus').textContent='● 尚未连接模型';}testMode=false;$('testRibbon').classList.remove('show');if(user){$('userChip').textContent=user.email||'已登录';$('headerAuth').textContent='账户已登录';$('profileEmail').textContent=user.email||'—';$('profileId').textContent=(user.id||'').slice(0,14)+'…';$('profileStatus').textContent='邮箱账号已登录';$('profileCreated').textContent=user.created_at?new Date(user.created_at).toLocaleDateString('zh-CN'):'—';hideModal();if(analyticsConsent){$('analyticsNotice').hidden=true;startAnalyticsForUser(user);}else{$('analyticsNotice').hidden=false;}loadTaskRecords();loadModelUsage();}else{$('analyticsNotice').hidden=true;analyticsTrackedUser=null;$('userChip').textContent='访客浏览';$('headerAuth').textContent='注册 / 登录';$('profileEmail').textContent='未登录';$('profileId').textContent='—';$('profileStatus').textContent='—';$('profileCreated').textContent='—';showModal();}}
 function navigate(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));document.querySelectorAll('.navitem[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'});trackActivity('page_view',{label:view});}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
@@ -335,6 +336,21 @@ async function loadTaskRecords(){
   }
 }
 $('refreshTasks').onclick=loadTaskRecords;
+async function loadModelUsage(){
+  const host=$('modelUsageList');if(!host||!currentUser){if(host)host.textContent='登录后显示最近调用记录。';return;}
+  host.textContent='正在读取用量记录…';
+  const {data,error}=await supabase.from('model_usage_events').select('provider,model,prompt_tokens,completion_tokens,total_tokens,created_at').order('created_at',{ascending:false}).limit(15);
+  if(error){host.textContent='暂时无法读取用量记录：'+error.message;return;}
+  if(!data?.length){host.textContent='还没有模型调用记录。';return;}
+  host.replaceChildren();
+  data.forEach(item=>{
+    const row=document.createElement('div');row.className='profile-line';
+    const left=document.createElement('span');left.textContent=item.provider+' / '+item.model+' · '+new Date(item.created_at).toLocaleString('zh-CN');
+    const right=document.createElement('strong');right.textContent=item.total_tokens==null?'用量未提供':Number(item.total_tokens).toLocaleString()+' tokens';
+    row.append(left,right);host.append(row);
+  });
+}
+$('refreshModelUsage').onclick=loadModelUsage;
 async function invokeConnectedModel(prompt,connection=activeModelConnection,messages=null){
   if(!connection)throw new Error('尚未连接模型，请先到多模型中心连接。');
   const {data:{session}}=await supabase.auth.getSession();
