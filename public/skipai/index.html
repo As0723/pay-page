@@ -138,6 +138,18 @@ main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:re
           <article class="tile"><div class="tile-icon">✦</div><h3>Gemini · Google</h3><p>接入方式：Gemini API / Google AI Studio。按具体模型的免费层级和配额运行。</p><div class="tagrow"><span class="tag">免费额度视模型而定</span><span class="tag">待接入授权</span></div><a class="official-link" style="margin-top:14px" href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer"><strong>官方 AI Studio ↗</strong></a></article>
           <article class="tile"><div class="tile-icon">▲</div><h3>Vercel AI Gateway</h3><p>模型路由与统一调用网关，不是独立大模型；可用模型和费用按网关及模型供应商规则计算。</p><div class="tagrow"><span class="tag">路由服务</span><span class="tag">待配置</span></div><a class="official-link" style="margin-top:14px" href="https://vercel.com/ai-gateway" target="_blank" rel="noopener noreferrer"><strong>官方 AI Gateway ↗</strong></a></article>
         </div>
+        <div class="section-head"><div><h2>连接并测试模型</h2><p>使用你自己在供应商处创建的 API Key；只在本次页面会话中使用。</p></div></div>
+        <div class="tile" id="modelConnectPanel">
+          <div class="profile-grid">
+            <div class="field"><label for="modelProvider">模型供应商</label><select id="modelProvider"><option value="openai">OpenAI · ChatGPT API</option><option value="doubao">豆包 · 火山方舟</option><option value="qwen">通义千问 · 阿里云百炼</option><option value="anthropic">Claude · Anthropic API</option><option value="gemini">Gemini · Google AI Studio</option><option value="groq">Groq · 免费层视账户而定</option><option value="openrouter">OpenRouter · 含免费模型</option><option value="mistral">Mistral AI</option><option value="sambanova">SambaNova</option><option value="vercel">Vercel AI Gateway</option></select></div>
+            <div class="field"><label for="modelId">模型 ID / Endpoint ID</label><input id="modelId" autocomplete="off" spellcheck="false" placeholder="填写供应商控制台提供的准确模型 ID"></div>
+          </div>
+          <div class="field"><label for="modelApiKey">你自己的 API Key</label><input id="modelApiKey" type="password" autocomplete="new-password" placeholder="仅本次页面会话使用，不会保存到 Skip"></div>
+          <div class="field"><label for="modelPrompt">发送测试消息</label><textarea id="modelPrompt" rows="3" placeholder="请输入要发送给所选模型的内容">你好，请用中文简要介绍你自己。</textarea></div>
+          <div class="compose-row"><span class="subtle">Key 通过登录态保护的服务端代理转发，不写入数据库或浏览器存储。</span><div style="display:flex;gap:8px"><button class="secondary" id="clearModelKey" type="button">清除 Key</button><button class="primary" id="sendModelPrompt" type="button">连接并发送 ↗</button></div></div>
+          <div class="notice">请只使用你本人有权使用的 API Key。供应商会按其规则直接向你的账户计量或收费；Skip 不代购、不代收。免费额度和模型 ID 以供应商控制台为准。</div>
+          <div id="modelResult" class="mutedbox" aria-live="polite">尚未发送请求。填写模型 ID 和自己的 Key 后即可测试真实模型调用。</div>
+        </div>
         <div class="section-head"><div><h2>连接规则</h2><p>每个模型单独授权、单独计量，用户自行承担供应商账单。</p></div></div>
         <div class="tile ruletext">
           <ul>
@@ -321,6 +333,32 @@ async function loadTaskRecords(){
   }
 }
 $('refreshTasks').onclick=loadTaskRecords;
+const modelProvider=$('modelProvider'), modelKey=$('modelApiKey'), modelId=$('modelId'), modelPrompt=$('modelPrompt'), modelResult=$('modelResult'), sendModelPrompt=$('sendModelPrompt');
+$('clearModelKey').onclick=()=>{modelKey.value='';modelKey.focus();modelResult.textContent='已清除页面中的 API Key。';};
+sendModelPrompt.onclick=async()=>{
+  const key=modelKey.value.trim(), model=modelId.value.trim(), prompt=modelPrompt.value.trim();
+  if(!currentUser){showModal('请先登录 Skip 账号，再连接模型。');return;}
+  if(!key||!model||!prompt){modelResult.textContent='请填写 API Key、模型 ID 和测试消息。';return;}
+  sendModelPrompt.disabled=true;modelResult.textContent='正在连接供应商并等待模型响应…';
+  try{
+    const {data:{session}}=await supabase.auth.getSession();
+    if(!session?.access_token)throw new Error('登录状态已失效，请重新登录。');
+    const response=await fetch(SUPABASE_URL+'/functions/v1/model-proxy',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},
+      body:JSON.stringify({provider:modelProvider.value,model,apiKey:key,messages:[{role:'user',content:prompt}]})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||!result.ok)throw new Error(result.error||'模型调用失败，请核对供应商 Key 和模型 ID。');
+    modelResult.replaceChildren();
+    const title=document.createElement('strong');title.textContent='调用成功 · '+result.provider+' / '+result.model;
+    const answer=document.createElement('pre');answer.textContent=result.text||'模型没有返回文本内容';answer.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#e5efff;margin:12px 0 0';
+    modelResult.append(title,answer);
+    if(result.usage){const usage=document.createElement('div');usage.className='subtle';usage.style.marginTop='10px';usage.textContent='供应商返回的用量：'+JSON.stringify(result.usage);modelResult.append(usage);}
+  }catch(err){modelResult.textContent='调用失败：'+(err.message||'请稍后重试');}
+  finally{sendModelPrompt.disabled=false;}
+};
+
 $('sendTask').onclick=async()=>{
   const value=$('taskInput').value.trim();if(!value)return;
   if(!currentUser){showModal('请先注册或登录，再创建任务。');return;}
