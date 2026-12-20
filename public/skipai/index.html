@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:dark;--bg:#090d1d;--panel:#121b31;--panel2:#182541;--line:#2a3b5d;--cyan:#63e9ff;--violet:#b39bff;--pink:#ff9fd5;--muted:#a6b4ce;--white:#f7f8ff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#243a6b 0,transparent 38%),radial-gradient(ellipse at 92% 72%,#39234f 0,transparent 34%),var(--bg);color:var(--white);font:15px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
+button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}select{width:100%;border:1px solid #314665;border-radius:12px;background:#091326;color:white;padding:12px;outline:none}select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #63e9ff18}
 .topbar{height:72px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,54px);border-bottom:1px solid #ffffff18;background:#090d1ddd;backdrop-filter:blur(18px)}
 .brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:900;letter-spacing:.5px}.brandmark{width:39px;height:39px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#10152b;box-shadow:0 0 28px #63e9ff50;font-weight:1000}
 .top-actions{display:flex;align-items:center;gap:10px}.user-chip,.outline-btn{border:1px solid var(--line);background:#111b31;color:#dbe6ff;border-radius:999px;padding:8px 13px;font-size:12px}.user-chip{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -82,7 +82,7 @@ main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:re
         <div class="workspace-head"><div><h1>Skip AI 工作台</h1><div class="subtle">告诉我目标，我会先整理执行计划和所需资料。</div></div><span class="tag">AI ASSISTANT</span></div>
         <div class="ai-layout">
           <div class="chat-panel">
-            <div class="chat-top"><strong>✧ 与 Skip 对话</strong><span class="online">● 工作台预览</span></div>
+            <div class="chat-top"><strong>✧ 与 Skip 对话</strong><span class="online" id="activeModelStatus">● 尚未连接模型</span></div>
             <div class="chatlog" id="chatlog"><div class="bubble bot">你好！我是 Skip。你可以告诉我想创建什么、接入什么平台，或希望自动完成哪项工作。<br><br>我会区分：可以自动完成的步骤、需要你提供的普通资料，以及必须由你本人在官方平台完成的认证和授权。</div></div>
             <div class="composer"><textarea id="taskInput" placeholder="例如：帮我接入支付宝支付，检查资料、生成代码并部署到网站……"></textarea><div class="compose-row"><span class="subtle">任务规划与记录已启用；外部自动执行逐步接入</span><button class="primary" id="sendTask">提交任务 ↗</button></div></div>
             <div class="task-records tile" style="margin:14px;border-radius:16px">
@@ -250,6 +250,7 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_fs-EZqSpfAZxa1EmHRli-Q_SpUn6XgX';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 let currentUser=null, testMode=false, authMode='login', modalOpen=true, scrollPromptLock=false;
+let activeModelConnection=null;
 let analyticsConsent=localStorage.getItem('skip_analytics_consent')==='yes';
 let analyticsTrackedUser=null;
 let analyticsSessionOwner=null;
@@ -333,23 +334,30 @@ async function loadTaskRecords(){
   }
 }
 $('refreshTasks').onclick=loadTaskRecords;
+async function invokeConnectedModel(prompt,connection=activeModelConnection){
+  if(!connection)throw new Error('尚未连接模型，请先到多模型中心连接。');
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session?.access_token)throw new Error('登录状态已失效，请重新登录。');
+  const response=await fetch(SUPABASE_URL+'/functions/v1/model-proxy',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},
+    body:JSON.stringify({provider:connection.provider,model:connection.model,apiKey:connection.apiKey,messages:[{role:'user',content:prompt}]})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.ok)throw new Error(result.error||'模型调用失败，请核对供应商 Key 和模型 ID。');
+  return result;
+}
 const modelProvider=$('modelProvider'), modelKey=$('modelApiKey'), modelId=$('modelId'), modelPrompt=$('modelPrompt'), modelResult=$('modelResult'), sendModelPrompt=$('sendModelPrompt');
-$('clearModelKey').onclick=()=>{modelKey.value='';modelKey.focus();modelResult.textContent='已清除页面中的 API Key。';};
+$('clearModelKey').onclick=()=>{modelKey.value='';activeModelConnection=null;$('activeModelStatus').textContent='● 尚未连接模型';modelKey.focus();modelResult.textContent='已清除页面中的 API Key，并断开当前页面会话中的模型连接。';};
 sendModelPrompt.onclick=async()=>{
   const key=modelKey.value.trim(), model=modelId.value.trim(), prompt=modelPrompt.value.trim();
   if(!currentUser){showModal('请先登录 Skip 账号，再连接模型。');return;}
   if(!key||!model||!prompt){modelResult.textContent='请填写 API Key、模型 ID 和测试消息。';return;}
   sendModelPrompt.disabled=true;modelResult.textContent='正在连接供应商并等待模型响应…';
   try{
-    const {data:{session}}=await supabase.auth.getSession();
-    if(!session?.access_token)throw new Error('登录状态已失效，请重新登录。');
-    const response=await fetch(SUPABASE_URL+'/functions/v1/model-proxy',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},
-      body:JSON.stringify({provider:modelProvider.value,model,apiKey:key,messages:[{role:'user',content:prompt}]})
-    });
-    const result=await response.json().catch(()=>({}));
-    if(!response.ok||!result.ok)throw new Error(result.error||'模型调用失败，请核对供应商 Key 和模型 ID。');
+    const result=await invokeConnectedModel(prompt,{provider:modelProvider.value,model,apiKey:key});
+    activeModelConnection={provider:modelProvider.value,model,apiKey:key};
+    $('activeModelStatus').textContent='● 已连接：'+modelProvider.options[modelProvider.selectedIndex].text+' / '+model;
     modelResult.replaceChildren();
     const title=document.createElement('strong');title.textContent='调用成功 · '+result.provider+' / '+result.model;
     const answer=document.createElement('pre');answer.textContent=result.text||'模型没有返回文本内容';answer.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#e5efff;margin:12px 0 0';
@@ -371,7 +379,16 @@ $('sendTask').onclick=async()=>{
     if(error)throw error;
     if(!taskId)throw new Error('任务已提交但未返回任务编号，请刷新任务列表核对。');
     const reply=document.createElement('div');reply.className='bubble bot';
-    reply.textContent='已为任务 '+taskId.slice(0,8)+' 生成并保存 '+plan.length+' 个步骤。当前版本完成的是需求拆解和计划保存；外部网站登录、付款、发布和真实系统变更尚未自动执行，涉及账号授权或资金的环节会保留人工确认。';
+    reply.textContent='已为任务 '+taskId.slice(0,8)+' 生成并保存 '+plan.length+' 个步骤。';
+    if(activeModelConnection){
+      try{
+        const ai=await invokeConnectedModel(value);
+        reply.textContent+='\n\n【'+ai.provider+' / '+ai.model+'】\n'+(ai.text||'模型没有返回文本内容');
+      }catch(modelErr){reply.textContent+='\n\n模型调用失败：'+(modelErr.message||'请检查授权和额度')+'。任务计划仍已保存。';}
+    }else{
+      reply.textContent+=' 当前未连接外部模型，本次只使用 Skip 规则引擎生成计划。可在“多模型中心”连接你自己的模型 API Key 后，再让工作台调用真实模型。';
+    }
+    reply.textContent+='\n\n外部网站登录、付款、发布和真实系统变更仍须在取得相应授权后执行；涉及账号授权或资金的环节会保留人工确认。';
     log.appendChild(reply);$('taskInput').value='';await loadTaskRecords();
   }catch(err){const reply=document.createElement('div');reply.className='bubble bot';reply.textContent='任务保存失败：'+(err.message||'请稍后重试');log.appendChild(reply);}
   finally{button.disabled=false;log.scrollTop=log.scrollHeight;}
