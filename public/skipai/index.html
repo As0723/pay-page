@@ -402,7 +402,7 @@ $('loadModelCatalog').onclick=async()=>{
 };
 modelProvider.addEventListener('change',()=>{$('modelCatalog').replaceChildren();$('modelCatalogStatus').textContent='已切换供应商，请填写对应 Key 后获取模型列表。'});
 
-$('clearModelKey').onclick=()=>{modelKey.value='';if(activeModelConnection)sessionModelConnections=sessionModelConnections.filter(c=>!(c.provider===activeModelConnection.provider&&c.model===activeModelConnection.model));activeModelConnection=null;activeModelMessages=[];renderWorkspaceModels();$('activeModelStatus').textContent='● 尚未连接模型';modelKey.focus();modelResult.textContent='已清除页面中的 API Key，并断开当前页面会话中的模型连接。';};
+$('clearModelKey').onclick=()=>{modelKey.value='';sessionModelConnections=[];activeModelConnection=null;activeModelMessages=[];renderWorkspaceModels();$('activeModelStatus').textContent='● 尚未连接模型';modelKey.focus();modelResult.textContent='已清除页面中的 API Key，并断开当前页面会话中的模型连接。';};
 sendModelPrompt.onclick=async()=>{
   const key=modelKey.value.trim(), model=modelId.value.trim(), prompt=modelPrompt.value.trim();
   if(!currentUser){showModal('请先登录 Skip 账号，再连接模型。');return;}
