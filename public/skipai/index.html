@@ -43,6 +43,7 @@ main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:re
       <div class="side-label">WORKSPACE</div>
       <button class="navitem active" data-view="home"><span class="navicon">⌂</span>网站主页</button>
       <button class="navitem" data-view="workspace"><span class="navicon">✧</span>Skip AI 工作台</button>
+      <button class="navitem" data-view="models"><span class="navicon">◎</span>多模型中心</button>
       <button class="navitem" data-view="profile"><span class="navicon">♙</span>个人中心</button>
       <button class="navitem" data-view="rights"><span class="navicon">◇</span>使用权与权益</button>
       <button class="navitem" data-view="wallet"><span class="navicon">▣</span>钱包</button>
@@ -117,6 +118,35 @@ main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:re
             </div>
             <div><h3>Skip · 你的 AI 搭档</h3><p>Q版动漫助手形象。正式版将显示任务计划、执行进度、人工授权提醒和结果验证。</p><div class="tagrow"><span class="tag">任务规划</span><span class="tag">项目接入</span><span class="tag">进度跟踪</span></div></div>
           </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-models">
+        <div class="workspace-head"><div><h1>多模型中心</h1><div class="subtle">Skip 统一管理模型入口；用户自行向供应商购买并授权，Skip 不代购、不代收模型费用。</div></div><span class="tag">MODEL HUB</span></div>
+        <div class="hero" style="padding:24px;margin-bottom:16px">
+          <div class="eyebrow">ONE HUB · YOUR OWN ACCOUNTS</div>
+          <h1 style="font-size:clamp(25px,4vw,38px)">一个入口，连接多个 AI</h1>
+          <p>选择你已获授权的模型。模型的套餐、免费额度、调用限制和计费均由对应供应商决定；Skip 只提供统一工作入口和使用管理。</p>
+        </div>
+        <div class="notice">接入原则：只接入供应商允许且技术上可用的官方 API、OAuth 或其他授权方式。不能合法接入或没有可用接口的模型直接跳过。请勿在聊天窗口提交 API 密钥。</div>
+        <div class="section-head"><div><h2>模型供应商</h2><p>以下是接入目录，不代表已经连接或可以立即调用。</p></div></div>
+        <div class="cards">
+          <article class="tile"><div class="tile-icon">✳</div><h3>OpenAI · ChatGPT 模型</h3><p>接入方式：官方 API / 支持的授权方式。网页版免费额度不能直接当作 API 额度。</p><div class="tagrow"><span class="tag">独立供应商计费</span><span class="tag">待接入授权</span></div><a class="official-link" style="margin-top:14px" href="https://platform.openai.com/" target="_blank" rel="noopener noreferrer"><strong>官方 API 平台 ↗</strong></a></article>
+          <article class="tile"><div class="tile-icon">豆</div><h3>豆包 · 火山方舟</h3><p>接入方式：火山引擎官方模型 API。免费额度与可用模型以供应商控制台为准。</p><div class="tagrow"><span class="tag">用户自行购买/授权</span><span class="tag">待接入授权</span></div><a class="official-link" style="margin-top:14px" href="https://console.volcengine.com/ark" target="_blank" rel="noopener noreferrer"><strong>官方模型平台 ↗</strong></a></article>
+          <article class="tile"><div class="tile-icon">通</div><h3>通义千问 · 阿里云百炼</h3><p>接入方式：百炼官方 API。模型免费额度、有效期和调用限制以账户实际权益为准。</p><div class="tagrow"><span class="tag">用户自行购买/授权</span><span class="tag">待接入授权</span></div><a class="official-link" style="margin-top:14px" href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener noreferrer"><strong>官方模型平台 ↗</strong></a></article>
+          <article class="tile"><div class="tile-icon">C</div><h3>Claude · Anthropic</h3><p>接入方式：官方 API 或明确允许的授权方式。个人网页版订阅不等同于 API 权限。</p><div class="tagrow"><span class="tag">用户自行购买/授权</span><span class="tag">待接入授权</span></div><a class="official-link" style="margin-top:14px" href="https://console.anthropic.com/" target="_blank" rel="noopener noreferrer"><strong>官方 API 控制台 ↗</strong></a></article>
+          <article class="tile"><div class="tile-icon">✦</div><h3>Gemini · Google</h3><p>接入方式：Gemini API / Google AI Studio。按具体模型的免费层级和配额运行。</p><div class="tagrow"><span class="tag">免费额度视模型而定</span><span class="tag">待接入授权</span></div><a class="official-link" style="margin-top:14px" href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer"><strong>官方 AI Studio ↗</strong></a></article>
+          <article class="tile"><div class="tile-icon">▲</div><h3>Vercel AI Gateway</h3><p>模型路由与统一调用网关，不是独立大模型；可用模型和费用按网关及模型供应商规则计算。</p><div class="tagrow"><span class="tag">路由服务</span><span class="tag">待配置</span></div><a class="official-link" style="margin-top:14px" href="https://vercel.com/ai-gateway" target="_blank" rel="noopener noreferrer"><strong>官方 AI Gateway ↗</strong></a></article>
+        </div>
+        <div class="section-head"><div><h2>连接规则</h2><p>每个模型单独授权、单独计量，用户自行承担供应商账单。</p></div></div>
+        <div class="tile ruletext">
+          <ul>
+            <li>Skip 不出售第三方模型会员，不代替用户购买订阅，也不代收第三方模型费用。</li>
+            <li>用户在供应商官方平台自行注册、购买或领取免费额度，再按官方允许的方式授权连接。</li>
+            <li>接入后显示模型名称、连接状态、供应商额度信息及适用限制；供应商未提供的用量数据不会虚构。</li>
+            <li>免费额度耗尽、授权失效或供应商服务不可用时，暂停该模型；只有用户已授权且符合规则的其他模型才可作为替代。</li>
+            <li>模型 API 密钥必须由安全后端加密保存，不写入网页、本地存储、日志或 GitHub。</li>
+          </ul>
         </div>
       </section>
 
