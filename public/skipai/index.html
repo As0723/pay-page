@@ -364,6 +364,7 @@ async function loadModelUsage(){
     row.append(left,right);host.append(row);
   });
 }
+const modelProvider=$('modelProvider'), modelKey=$('modelApiKey'), modelId=$('modelId'), modelPrompt=$('modelPrompt'), modelResult=$('modelResult'), sendModelPrompt=$('sendModelPrompt');
 function updateModelMetadata(){
   const model=modelId.value.trim();
   const box=$('modelMetadata');
@@ -413,7 +414,6 @@ async function invokeConnectedModel(prompt,connection=activeModelConnection,mess
   if(!response.ok||!result.ok)throw new Error(result.error||'模型调用失败，请核对供应商 Key 和模型 ID。');
   return result;
 }
-const modelProvider=$('modelProvider'), modelKey=$('modelApiKey'), modelId=$('modelId'), modelPrompt=$('modelPrompt'), modelResult=$('modelResult'), sendModelPrompt=$('sendModelPrompt');
 $('loadModelCatalog').onclick=async()=>{
   const key=modelKey.value.trim();
   if(!currentUser){showModal('请先登录 Skip 账号。');return;}
