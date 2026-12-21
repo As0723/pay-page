@@ -149,7 +149,7 @@ main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:re
           <div class="compose-row"><span class="subtle">Key 通过登录态保护的服务端代理转发，不写入数据库或浏览器存储。</span><div style="display:flex;gap:8px"><button class="secondary" id="clearModelKey" type="button">清除 Key</button><button class="primary" id="sendModelPrompt" type="button">连接并发送 ↗</button></div></div>
           <div class="notice">请只使用你本人有权使用的 API Key。供应商会按其规则直接向你的账户计量或收费；Skip 不代购、不代收。免费额度和模型 ID 以供应商控制台为准。</div>
           <div id="modelResult" class="mutedbox" aria-live="polite">尚未发送请求。填写模型 ID 和自己的 Key 后即可测试真实模型调用。</div>
-          <div class="section-head" style="margin-top:18px"><div><h2 style="font-size:16px">最近模型用量</h2><p>只记录供应商返回的 Token 数量和调用信息，不保存聊天内容或 API Key。</p></div><button class="secondary" id="refreshModelUsage" type="button">刷新用量</button></div><div id="modelUsageList" class="mutedbox">登录后显示最近调用记录。</div>
+          <div class="section-head" style="margin-top:18px"><div><h2 style="font-size:16px">最近模型用量</h2><p>只记录供应商返回的 Token 数量和调用信息，不保存聊天内容或 API Key。</p></div><button class="secondary" id="refreshModelUsage" type="button">刷新用量</button></div><div id="modelUsageSummary" class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0"><div class="mutedbox"><small>近 24 小时</small><strong style="display:block;font-size:18px">—</strong></div><div class="mutedbox"><small>近 7 天</small><strong style="display:block;font-size:18px">—</strong></div><div class="mutedbox"><small>近 30 天</small><strong style="display:block;font-size:18px">—</strong></div></div><div id="modelUsageList" class="mutedbox">登录后显示最近调用记录。</div>
         </div>
         <div class="section-head"><div><h2>连接规则</h2><p>每个模型单独授权、单独计量，用户自行承担供应商账单。</p></div></div>
         <div class="tile ruletext">
@@ -338,13 +338,18 @@ async function loadTaskRecords(){
 }
 $('refreshTasks').onclick=loadTaskRecords;
 async function loadModelUsage(){
-  const host=$('modelUsageList');if(!host||!currentUser){if(host)host.textContent='登录后显示最近调用记录。';return;}
+  const host=$('modelUsageList'),summary=$('modelUsageSummary');
+  if(!host||!currentUser){if(host)host.textContent='登录后显示最近调用记录。';return;}
   host.textContent='正在读取用量记录…';
-  const {data,error}=await supabase.from('model_usage_events').select('provider,model,prompt_tokens,completion_tokens,total_tokens,created_at').order('created_at',{ascending:false}).limit(15);
-  if(error){host.textContent='暂时无法读取用量记录：'+error.message;return;}
-  if(!data?.length){host.textContent='还没有模型调用记录。';return;}
+  if(summary)summary.querySelectorAll('strong').forEach(x=>x.textContent='…');
+  const {data,error}=await supabase.from('model_usage_events').select('provider,model,prompt_tokens,completion_tokens,total_tokens,created_at').order('created_at',{ascending:false}).limit(1000);
+  if(error){host.textContent='暂时无法读取用量记录：'+error.message;if(summary)summary.querySelectorAll('strong').forEach(x=>x.textContent='—');return;}
+  const rows=data||[],now=Date.now(),sumSince=(days)=>rows.reduce((sum,item)=>{const ts=new Date(item.created_at).getTime();return ts>=now-days*86400000&&item.total_tokens!=null?sum+Number(item.total_tokens):sum;},0);
+  if(summary){const values=[sumSince(1),sumSince(7),sumSince(30)];summary.querySelectorAll('strong').forEach((node,i)=>node.textContent=values[i].toLocaleString()+' tokens');}
+  if(!rows.length){host.textContent='还没有模型调用记录。';return;}
   host.replaceChildren();
-  data.forEach(item=>{
+  const note=document.createElement('div');note.className='subtle';note.style.marginBottom='8px';note.textContent='以下统计基于最近 '+rows.length+' 条调用记录；供应商未返回 Token 时不计入 Token 合计。';host.append(note);
+  rows.forEach(item=>{
     const row=document.createElement('div');row.className='profile-line';
     const left=document.createElement('span');left.textContent=item.provider+' / '+item.model+' · '+new Date(item.created_at).toLocaleString('zh-CN');
     const right=document.createElement('strong');right.textContent=item.total_tokens==null?'用量未提供':Number(item.total_tokens).toLocaleString()+' tokens';
@@ -395,7 +400,7 @@ $('loadModelCatalog').onclick=async()=>{
     if(!response.ok||!result.ok)throw new Error(result.error||'供应商未返回模型列表');
     const catalog=$('modelCatalog');catalog.replaceChildren();
     result.models.forEach(m=>{const option=document.createElement('option');option.value=m.id;option.label=m.name||m.id;catalog.append(option);});
-    $('modelCatalogStatus').textContent='已获取 '+result.models.length+' 个模型。点击模型 ID 输入框即可选择。';
+    $('modelCatalogStatus').textContent='已获取 '+result.models.length+' 个模型。'+(result.truncated?' 当前结果达到 500 个上限，请在供应商控制台核对完整目录。':'')+' 点击模型 ID 输入框即可选择。';
     if(result.models.length===1)modelId.value=result.models[0].id;
   }catch(err){$('modelCatalogStatus').textContent='获取失败：'+(err.message||'请手动填写模型 ID');}
   finally{btn.disabled=false;}
@@ -416,7 +421,7 @@ sendModelPrompt.onclick=async()=>{
     const title=document.createElement('strong');title.textContent='调用成功 · '+result.provider+' / '+result.model;
     const answer=document.createElement('pre');answer.textContent=result.text||'模型没有返回文本内容';answer.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#e5efff;margin:12px 0 0';
     modelResult.append(title,answer);
-    if(result.usage){const usage=document.createElement('div');usage.className='subtle';usage.style.marginTop='10px';usage.textContent='供应商返回的用量：'+JSON.stringify(result.usage);modelResult.append(usage);}
+    if(result.usage){const usage=document.createElement('div');usage.className='subtle';usage.style.marginTop='10px';usage.textContent='供应商返回的用量：'+JSON.stringify(result.usage);modelResult.append(usage);}if(result.usageRecorded===false){const warning=document.createElement('div');warning.className='subtle';warning.style.cssText='margin-top:8px;color:#ffcf8a';warning.textContent='注意：模型已返回回答，但本次 Token 用量没有成功写入统计。';modelResult.append(warning);}await loadModelUsage();
   }catch(err){modelResult.textContent='调用失败：'+(err.message||'请稍后重试');}
   finally{sendModelPrompt.disabled=false;}
 };
