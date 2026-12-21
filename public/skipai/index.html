@@ -22,7 +22,7 @@ main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:re
 .ai-layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:16px}.chat-panel,.assistant-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#141f38,#0e172a);overflow:hidden}.chat-top{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.online{color:#8cf2c0;font-size:11px}.chatlog{min-height:300px;max-height:460px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:90%;padding:12px 14px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.bot{align-self:flex-start;background:#1b2a47;border:1px solid #314665;color:#e0eaff}.human{align-self:flex-end;background:linear-gradient(120deg,#24576c,#54427d);color:white}.composer{padding:14px;border-top:1px solid var(--line)}textarea,input{width:100%;border:1px solid #314665;border-radius:12px;background:#091326;color:white;padding:12px;outline:none}textarea{min-height:94px;resize:vertical}input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #63e9ff18}.compose-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}.assistant-card{padding:17px}.mascot{display:grid;place-items:center;min-height:210px;border-radius:17px;background:radial-gradient(circle at 50% 40%,#564a9b 0,#25355e 45%,#121b33 78%);overflow:hidden}.mascot svg{width:190px;max-width:100%;height:auto;filter:drop-shadow(0 10px 20px #0007)}.assistant-card h3{margin:13px 0 4px}.assistant-card p{margin:0;color:var(--muted);font-size:12px}.tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.tag{border:1px solid #344969;border-radius:30px;padding:5px 9px;color:#c9d8f3;font-size:10px}
 .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.profile-line{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff12;font-size:12px}.profile-line span:first-child{color:var(--muted)}
 .link-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.official-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#141f37;text-decoration:none}.official-link small{display:block;color:var(--muted);font-size:10px}.official-link strong{font-size:13px}
-.notice{padding:13px 15px;border:1px solid #6b5c3b;border-radius:13px;background:#2b2418;color:#f5dca7;font-size:12px;margin:12px 0}.goodnotice{border-color:#28614e;background:#112b28;color:#b7f2d8}
+.catalog-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px;padding:12px;border:1px solid #344969;border-radius:12px;background:#0b1428}.catalog-meta>div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:11px}.catalog-meta span{color:#91a4c4}.catalog-meta strong{color:#e5efff;text-align:right}.catalog-meta p{grid-column:1/-1;margin:4px 0 0;color:#91a4c4;font-size:10px}.notice{padding:13px 15px;border:1px solid #6b5c3b;border-radius:13px;background:#2b2418;color:#f5dca7;font-size:12px;margin:12px 0}.goodnotice{border-color:#28614e;background:#112b28;color:#b7f2d8}
 .ruletext{color:#c4d0e6;font-size:13px}.ruletext h3{color:#fff;margin:20px 0 5px}.ruletext li{margin:5px 0}.mutedbox{padding:15px;border:1px dashed #425778;border-radius:14px;color:#b4c3dc;font-size:12px}
 .footer{text-align:center;color:#71819e;font-size:11px;margin:32px 0 0}
 .modal-backdrop{position:fixed;inset:0;z-index:100;background:#050916c9;backdrop-filter:blur(12px);display:grid;place-items:center;padding:16px}.modal{width:min(460px,100%);padding:25px;border:1px solid #50668e;border-radius:24px;background:linear-gradient(145deg,#192846,#17172e);box-shadow:0 30px 100px #0009}.modal-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}.modal h2{margin:17px 0 4px;font-size:25px}.modal-desc{color:var(--muted);font-size:12px;margin:0 0 17px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;border-radius:12px;background:#0b1428;margin-bottom:14px}.tab{border:0;border-radius:9px;background:transparent;color:#aebed9;padding:9px}.tab.active{background:#293d62;color:#fff}.field{margin:11px 0}.field label{display:block;color:#b7c7e1;font-size:11px;margin-bottom:5px}.form-msg{min-height:22px;color:#ffd59a;font-size:11px;margin:8px 0}.modal-actions{display:grid;gap:9px}.modal-actions button{width:100%}.test-btn{background:#172641;color:#d9e6ff;border:1px solid #3d547a;border-radius:12px;padding:10px;font-weight:750}.modal-foot{color:#8092b1;font-size:10px;text-align:center;margin-top:12px}
@@ -142,7 +142,15 @@ main{min-width:0}.view{display:none}.view.active{display:block}.hero{position:re
         <div class="tile" id="modelConnectPanel">
           <div class="profile-grid">
             <div class="field"><label for="modelProvider">模型供应商</label><select id="modelProvider"><option value="openai">OpenAI · ChatGPT API</option><option value="doubao">豆包 · 火山方舟</option><option value="qwen">通义千问 · 阿里云百炼</option><option value="anthropic">Claude · Anthropic API</option><option value="gemini">Gemini · Google AI Studio</option><option value="groq">Groq · 免费层视账户而定</option><option value="openrouter">OpenRouter · 含免费模型</option><option value="mistral">Mistral AI</option><option value="sambanova">SambaNova</option><option value="vercel">Vercel AI Gateway</option><option value="deepseek">DeepSeek</option><option value="kimi">Kimi / Moonshot</option><option value="zhipu">智谱 GLM</option><option value="siliconflow">SiliconFlow</option><option value="modelscope">ModelScope</option><option value="cerebras">Cerebras</option><option value="fireworks">Fireworks AI</option><option value="together">Together AI</option><option value="novita">Novita AI</option><option value="nvidia">NVIDIA NIM</option><option value="byteplus">BytePlus Ark</option><option value="qwen_intl">Qwen 国际站</option></select></div>
-            <div class="field"><label for="modelId">模型 ID / Endpoint ID</label><input id="modelId" list="modelCatalog" autocomplete="off" spellcheck="false" placeholder="填写模型 ID，或自动获取模型列表"><datalist id="modelCatalog"></datalist><button class="secondary" id="loadModelCatalog" type="button">自动获取模型列表</button><div id="modelCatalogStatus" class="subtle" style="margin-top:6px">不同供应商开放的模型列表能力不同；无法列出时可手动填写官方模型 ID。</div></div>
+            <div class="field"><label for="modelId">模型 ID / Endpoint ID</label><input id="modelId" list="modelCatalog" autocomplete="off" spellcheck="false" placeholder="填写模型 ID，或自动获取模型列表"><datalist id="modelCatalog"></datalist><button class="secondary" id="loadModelCatalog" type="button">自动获取模型列表</button><div id="modelCatalogStatus" class="subtle" style="margin-top:6px">不同供应商开放的模型列表能力不同；无法列出时可手动填写官方模型 ID。</div>
+              <div class="catalog-meta" id="modelMetadata" aria-live="polite">
+                <div><span>模型能力</span><strong>待核验</strong></div>
+                <div><span>上下文长度</span><strong>未知</strong></div>
+                <div><span>工具调用</span><strong>未知</strong></div>
+                <div><span>图片 / 音频</span><strong>未知</strong></div>
+                <div><span>响应模式</span><strong>当前代理按非流式响应处理</strong></div>
+                <p>供应商模型目录通常只返回 ID 和名称；未取得官方能力元数据前，Skip 不会猜测或标注支持情况。</p>
+              </div></div>
           </div>
           <div class="field"><label for="modelApiKey">你自己的 API Key</label><input id="modelApiKey" type="password" autocomplete="new-password" placeholder="仅本次页面会话使用，不会保存到 Skip"></div>
           <div class="field"><label for="modelPrompt">发送测试消息</label><textarea id="modelPrompt" rows="3" placeholder="请输入要发送给所选模型的内容">你好，请用中文简要介绍你自己。</textarea></div>
@@ -356,6 +364,25 @@ async function loadModelUsage(){
     row.append(left,right);host.append(row);
   });
 }
+function updateModelMetadata(){
+  const model=modelId.value.trim();
+  const box=$('modelMetadata');
+  if(!box)return;
+  const name=model||'尚未选择模型';
+  const provider=modelProvider.options[modelProvider.selectedIndex]?.text||'未选择供应商';
+  box.querySelectorAll('div strong').forEach((node,i)=>{
+    if(i===0)node.textContent=model?'能力待核验':'待选择模型';
+    else if(i===1)node.textContent='未知';
+    else if(i===2)node.textContent='未知';
+    else if(i===3)node.textContent='未知';
+    else if(i===4)node.textContent='当前代理按非流式响应处理';
+  });
+  box.dataset.provider=provider;
+  box.dataset.model=name;
+}
+modelId.addEventListener('input',updateModelMetadata);
+modelId.addEventListener('change',updateModelMetadata);
+updateModelMetadata();
 $('refreshModelUsage').onclick=loadModelUsage;
 function renderWorkspaceModels(){
   const picker=$('workspaceModelSelect');if(!picker)return;
